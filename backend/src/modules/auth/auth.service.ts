@@ -1,0 +1,66 @@
+import bcrypt from 'bcryptjs';
+import { Prisma, type User } from '@prisma/client';
+import { AppError } from '../../errors/AppError';
+import { prisma } from '../../lib/prisma';
+import { signAuthToken } from '../../utils/jwt';
+import type { RegisterInput } from './auth.schema';
+
+const BCRYPT_SALT_ROUNDS = 10;
+
+/** Publicly safe user fields returned in API responses. */
+export interface PublicUser {
+  id: string;
+  name: string;
+  email: string;
+  role: 'USER' | 'ADMIN';
+  createdAt: Date;
+}
+
+function toPublicUser(user: User): PublicUser {
+  return {
+    id: user.id,
+    name: user.name,
+    email: user.email,
+    role: user.role,
+    createdAt: user.createdAt,
+  };
+}
+
+/** Registers a new user, hashes their password, and returns a signed JWT. */
+export async function registerUser(input: RegisterInput): Promise<{
+  user: PublicUser;
+  token: string;
+}> {
+  // Check uniqueness before hashing so duplicate emails fail fast without wasting bcrypt CPU.
+  const existing = await prisma.user.findUnique({
+    where: { email: input.email },
+  });
+
+  if (existing) {
+    throw new AppError('User with this email already exists', 409);
+  }
+
+  const passwordHash = await bcrypt.hash(input.password, BCRYPT_SALT_ROUNDS);
+
+  try {
+    const created = await prisma.user.create({
+      data: {
+        name: input.name,
+        email: input.email,
+        passwordHash,
+        role: input.role,
+      },
+    });
+
+    const token = signAuthToken({ userId: created.id, role: created.role });
+    return {
+      user: toPublicUser(created),
+      token,
+    };
+  } catch (error) {
+    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
+      throw new AppError('User with this email already exists', 409);
+    }
+    throw error;
+  }
+}
