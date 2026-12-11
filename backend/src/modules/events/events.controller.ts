@@ -1,0 +1,41 @@
+import type { Request, Response } from 'express';
+import { createEventSchema, updateEventSchema } from './events.schema';
+import {
+  createEvent,
+  deleteEvent,
+  getEventById,
+  listEvents,
+  updateEvent,
+} from './events.service';
+
+/** Handles POST /api/events requests (Admin only). */
+export async function createEventController(req: Request, res: Response): Promise<void> {
+  const input = createEventSchema.parse(req.body);
+  const event = await createEvent(input);
+  res.status(201).json({ event });
+}
+
+/** Handles GET /api/events requests. */
+export async function listEventsController(_req: Request, res: Response): Promise<void> {
+  const events = await listEvents();
+  res.status(200).json({ events });
+}
+
+/** Handles GET /api/events/:id requests. */
+export async function getEventController(req: Request, res: Response): Promise<void> {
+  const event = await getEventById(String(req.params.id));
+  res.status(200).json({ event });
+}
+
+/** Handles PUT /api/events/:id requests (Admin only). */
+export async function updateEventController(req: Request, res: Response): Promise<void> {
+  const input = updateEventSchema.parse(req.body);
+  const event = await updateEvent(String(req.params.id), input);
+  res.status(200).json({ event });
+}
+
+/** Handles DELETE /api/events/:id requests (Admin only). */
+export async function deleteEventController(req: Request, res: Response): Promise<void> {
+  await deleteEvent(String(req.params.id));
+  res.status(200).json({ message: 'Event deleted successfully' });
+}
