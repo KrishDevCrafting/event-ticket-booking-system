@@ -77,33 +77,25 @@ export async function createEvent(input: CreateEventInput): Promise<EventDto> {
   return toEventDto(created);
 }
 
-/** Lists all events ordered chronologically by eventDate. */
-export async function listEvents(): Promise<EventDto[]> {
-  const events = await prisma.event.findMany({
-    orderBy: { eventDate: 'asc' },
-  });
-  return events.map(toEventDto);
-}
+const TEXT_SEARCH_FIELDS = ['name', 'venue', 'category'] as const;
 
-/** Searches events using optional text, category, date range, and price range filters. */
-export async function searchEvents(query: SearchEventsQuery): Promise<EventDto[]> {
+function buildEventSearchWhere(query: SearchEventsQuery): Prisma.EventWhereInput {
   const where: Prisma.EventWhereInput = {};
 
-  if (query.name) {
-    where.name = { contains: query.name, mode: 'insensitive' };
+  for (const field of TEXT_SEARCH_FIELDS) {
+    const value = query[field];
+    if (value) {
+      where[field] = { contains: value, mode: 'insensitive' };
+    }
   }
-  if (query.venue) {
-    where.venue = { contains: query.venue, mode: 'insensitive' };
-  }
-  if (query.category) {
-    where.category = { contains: query.category, mode: 'insensitive' };
-  }
+
   if (query.startDate || query.endDate) {
     where.eventDate = {
       ...(query.startDate ? { gte: query.startDate } : {}),
       ...(query.endDate ? { lte: query.endDate } : {}),
     };
   }
+
   if (query.minPrice !== undefined || query.maxPrice !== undefined) {
     where.ticketPrice = {
       ...(query.minPrice !== undefined ? { gte: query.minPrice } : {}),
@@ -111,11 +103,21 @@ export async function searchEvents(query: SearchEventsQuery): Promise<EventDto[]
     };
   }
 
+  return where;
+}
+
+/** Searches events using optional text, category, date range, and price range filters. */
+export async function searchEvents(query: SearchEventsQuery): Promise<EventDto[]> {
   const events = await prisma.event.findMany({
-    where,
+    where: buildEventSearchWhere(query),
     orderBy: { eventDate: 'asc' },
   });
   return events.map(toEventDto);
+}
+
+/** Lists all events ordered chronologically by eventDate. */
+export async function listEvents(): Promise<EventDto[]> {
+  return searchEvents({});
 }
 
 /** Fetches a single event by ID or throws 404 if not found. */
