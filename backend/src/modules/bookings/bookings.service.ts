@@ -17,6 +17,11 @@ export interface BookingDto {
   updatedAt: Date;
 }
 
+/** Booking DTO enriched with its associated event details. */
+export interface BookingWithEventDto extends BookingDto {
+  event: EventDto;
+}
+
 /** Converts a Prisma Booking record into a JSON-friendly DTO. */
 export function toBookingDto(booking: Booking): BookingDto {
   return {
@@ -92,6 +97,66 @@ export async function addEventSeats(eventId: string, seats: number): Promise<Eve
     });
 
     return toEventDto(updated);
+  });
+}
+
+/** Lists all bookings belonging to the authenticated user, newest first. */
+export async function getMyBookings(userId: string): Promise<BookingWithEventDto[]> {
+  const bookings = await prisma.booking.findMany({
+    where: { userId },
+    include: { event: true },
+    orderBy: { createdAt: 'desc' },
+  });
+
+  return bookings.map((booking) => ({
+    ...toBookingDto(booking),
+    event: toEventDto(booking.event),
+  }));
+}
+
+/** Cancels an owned upcoming booking once and returns its seats to the event. */
+export async function cancelBooking(userId: string, bookingId: string): Promise<BookingDto> {
+  return prisma.$transaction(async (tx) => {
+    const booking = await tx.booking.findUnique({
+      where: { id: bookingId },
+      include: { event: true },
+    });
+
+    if (!booking) {
+      throw new AppError('Booking not found', 404);
+    }
+
+    if (booking.userId !== userId) {
+      throw new AppError('Forbidden: you can only cancel your own bookings', 403);
+    }
+
+    if (booking.status === 'CANCELLED') {
+      throw new AppError('Booking is already cancelled', 409);
+    }
+
+    if (booking.event.eventDate <= new Date()) {
+      throw new AppError('Cannot cancel booking after the event has already started', 400);
+    }
+
+    const cancelledAt = new Date();
+    const updated = await tx.booking.updateMany({
+      where: { id: bookingId, status: 'CONFIRMED' },
+      data: { status: 'CANCELLED', cancelledAt },
+    });
+
+    if (updated.count === 0) {
+      throw new AppError('Booking is already cancelled', 409);
+    }
+
+    await tx.event.update({
+      where: { id: booking.eventId },
+      data: { availableSeats: { increment: booking.seatsBooked } },
+    });
+
+    const refreshed = await tx.booking.findUniqueOrThrow({
+      where: { id: bookingId },
+    });
+    return toBookingDto(refreshed);
   });
 }
 
