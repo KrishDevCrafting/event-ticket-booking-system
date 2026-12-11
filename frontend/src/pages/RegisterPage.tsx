@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { AuthCard } from '../components/AuthCard';
 import { PasswordField } from '../components/PasswordField';
 import { useAuth } from '../context/AuthContext';
 import type { UserRole } from '../types/api';
@@ -33,21 +34,19 @@ export function RegisterPage() {
   }
 
   return (
-    <div className="mx-auto max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-      <h1 className="text-2xl font-bold tracking-tight text-slate-900">Create your account</h1>
-      <p className="mt-1 text-sm text-slate-600">
-        Join EventPass to reserve seats or manage events as an organizer.
-      </p>
-
-      {error && (
-        <div
-          role="alert"
-          className="mt-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-800"
-        >
-          {error}
-        </div>
-      )}
-
+    <AuthCard
+      title="Create your account"
+      subtitle="Join EventPass to reserve seats or manage events as an organizer."
+      error={error}
+      footer={
+        <>
+          Already have an account?{' '}
+          <Link to="/login" className="font-semibold text-indigo-700 hover:underline">
+            Sign in
+          </Link>
+        </>
+      }
+    >
       <form onSubmit={handleSubmit} className="mt-6 space-y-5">
         <div className="flex flex-col gap-1.5">
           <label htmlFor="register-name" className="text-sm font-semibold text-slate-800">
@@ -131,13 +130,6 @@ export function RegisterPage() {
           {isSubmitting ? 'Creating account...' : 'Create Account'}
         </button>
       </form>
-
-      <p className="mt-6 text-center text-sm text-slate-600">
-        Already have an account?{' '}
-        <Link to="/login" className="font-semibold text-indigo-700 hover:underline">
-          Sign in
-        </Link>
-      </p>
-    </div>
+    </AuthCard>
   );
 }

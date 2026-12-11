@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { AuthCard } from '../components/AuthCard';
 import { PasswordField } from '../components/PasswordField';
 import { useAuth } from '../context/AuthContext';
 
@@ -33,21 +34,19 @@ export function LoginPage() {
   }
 
   return (
-    <div className="mx-auto max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-      <h1 className="text-2xl font-bold tracking-tight text-slate-900">Welcome back</h1>
-      <p className="mt-1 text-sm text-slate-600">
-        Sign in to book event tickets and manage your reservations.
-      </p>
-
-      {error && (
-        <div
-          role="alert"
-          className="mt-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-800"
-        >
-          {error}
-        </div>
-      )}
-
+    <AuthCard
+      title="Welcome back"
+      subtitle="Sign in to book event tickets and manage your reservations."
+      error={error}
+      footer={
+        <>
+          New to EventPass?{' '}
+          <Link to="/register" className="font-semibold text-indigo-700 hover:underline">
+            Create an account
+          </Link>
+        </>
+      }
+    >
       <form onSubmit={handleSubmit} className="mt-6 space-y-5">
         <div className="flex flex-col gap-1.5">
           <label htmlFor="login-email" className="text-sm font-semibold text-slate-800">
@@ -112,13 +111,6 @@ export function LoginPage() {
           </button>
         </div>
       </div>
-
-      <p className="mt-6 text-center text-sm text-slate-600">
-        New to EventPass?{' '}
-        <Link to="/register" className="font-semibold text-indigo-700 hover:underline">
-          Create an account
-        </Link>
-      </p>
-    </div>
+    </AuthCard>
   );
 }
