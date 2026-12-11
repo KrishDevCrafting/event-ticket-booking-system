@@ -38,10 +38,29 @@ export function toEventDto(event: Event): EventDto {
   };
 }
 
+async function findEventOrThrow(id: string): Promise<Event> {
+  const event = await prisma.event.findUnique({ where: { id } });
+  if (!event) {
+    throw new AppError('Event not found', 404);
+  }
+  return event;
+}
+
+async function withUniqueEventCode<T>(operation: () => Promise<T>): Promise<T> {
+  try {
+    return await operation();
+  } catch (error) {
+    if (isUniqueConstraintError(error)) {
+      throw new AppError('An event with this eventCode already exists', 409);
+    }
+    throw error;
+  }
+}
+
 /** Creates a new event with availableSeats initialized to totalSeats. */
 export async function createEvent(input: CreateEventInput): Promise<EventDto> {
-  try {
-    const created = await prisma.event.create({
+  const created = await withUniqueEventCode(() =>
+    prisma.event.create({
       data: {
         eventCode: input.eventCode,
         name: input.name,
@@ -53,14 +72,9 @@ export async function createEvent(input: CreateEventInput): Promise<EventDto> {
         availableSeats: input.totalSeats,
         ticketPrice: input.ticketPrice,
       },
-    });
-    return toEventDto(created);
-  } catch (error) {
-    if (isUniqueConstraintError(error)) {
-      throw new AppError('An event with this eventCode already exists', 409);
-    }
-    throw error;
-  }
+    }),
+  );
+  return toEventDto(created);
 }
 
 /** Lists all events ordered chronologically by eventDate. */
@@ -73,19 +87,13 @@ export async function listEvents(): Promise<EventDto[]> {
 
 /** Fetches a single event by ID or throws 404 if not found. */
 export async function getEventById(id: string): Promise<EventDto> {
-  const event = await prisma.event.findUnique({ where: { id } });
-  if (!event) {
-    throw new AppError('Event not found', 404);
-  }
+  const event = await findEventOrThrow(id);
   return toEventDto(event);
 }
 
 /** Updates an event while preserving booked seat invariants and eventCode uniqueness. */
 export async function updateEvent(id: string, input: UpdateEventInput): Promise<EventDto> {
-  const existing = await prisma.event.findUnique({ where: { id } });
-  if (!existing) {
-    throw new AppError('Event not found', 404);
-  }
+  const existing = await findEventOrThrow(id);
 
   let nextAvailableSeats = existing.availableSeats;
   if (input.totalSeats !== undefined) {
@@ -99,29 +107,20 @@ export async function updateEvent(id: string, input: UpdateEventInput): Promise<
     nextAvailableSeats = input.totalSeats - bookedSeats;
   }
 
-  try {
-    const updated = await prisma.event.update({
+  const updated = await withUniqueEventCode(() =>
+    prisma.event.update({
       where: { id },
       data: {
         ...input,
         availableSeats: nextAvailableSeats,
       },
-    });
-    return toEventDto(updated);
-  } catch (error) {
-    if (isUniqueConstraintError(error)) {
-      throw new AppError('An event with this eventCode already exists', 409);
-    }
-    throw error;
-  }
+    }),
+  );
+  return toEventDto(updated);
 }
 
 /** Deletes an event by ID or throws 404 if it does not exist. */
 export async function deleteEvent(id: string): Promise<void> {
-  const existing = await prisma.event.findUnique({ where: { id } });
-  if (!existing) {
-    throw new AppError('Event not found', 404);
-  }
-
+  await findEventOrThrow(id);
   await prisma.event.delete({ where: { id } });
 }
