@@ -1,8 +1,8 @@
-import type { Event } from '@prisma/client';
+import type { Event, Prisma } from '@prisma/client';
 import { AppError } from '../../errors/AppError';
 import { prisma } from '../../lib/prisma';
 import { isUniqueConstraintError } from '../../utils/prismaErrors';
-import type { CreateEventInput, UpdateEventInput } from './events.schema';
+import type { CreateEventInput, SearchEventsQuery, UpdateEventInput } from './events.schema';
 
 /** Public event DTO with ticketPrice serialized as a plain number. */
 export interface EventDto {
@@ -80,6 +80,39 @@ export async function createEvent(input: CreateEventInput): Promise<EventDto> {
 /** Lists all events ordered chronologically by eventDate. */
 export async function listEvents(): Promise<EventDto[]> {
   const events = await prisma.event.findMany({
+    orderBy: { eventDate: 'asc' },
+  });
+  return events.map(toEventDto);
+}
+
+/** Searches events using optional text, category, date range, and price range filters. */
+export async function searchEvents(query: SearchEventsQuery): Promise<EventDto[]> {
+  const where: Prisma.EventWhereInput = {};
+
+  if (query.name) {
+    where.name = { contains: query.name, mode: 'insensitive' };
+  }
+  if (query.venue) {
+    where.venue = { contains: query.venue, mode: 'insensitive' };
+  }
+  if (query.category) {
+    where.category = { contains: query.category, mode: 'insensitive' };
+  }
+  if (query.startDate || query.endDate) {
+    where.eventDate = {
+      ...(query.startDate ? { gte: query.startDate } : {}),
+      ...(query.endDate ? { lte: query.endDate } : {}),
+    };
+  }
+  if (query.minPrice !== undefined || query.maxPrice !== undefined) {
+    where.ticketPrice = {
+      ...(query.minPrice !== undefined ? { gte: query.minPrice } : {}),
+      ...(query.maxPrice !== undefined ? { lte: query.maxPrice } : {}),
+    };
+  }
+
+  const events = await prisma.event.findMany({
+    where,
     orderBy: { eventDate: 'asc' },
   });
   return events.map(toEventDto);

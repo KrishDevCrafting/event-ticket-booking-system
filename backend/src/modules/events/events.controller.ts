@@ -1,10 +1,11 @@
 import type { Request, Response } from 'express';
-import { createEventSchema, updateEventSchema } from './events.schema';
+import { createEventSchema, searchEventsSchema, updateEventSchema } from './events.schema';
 import {
   createEvent,
   deleteEvent,
   getEventById,
   listEvents,
+  searchEvents,
   updateEvent,
 } from './events.service';
 
@@ -18,6 +19,13 @@ export async function createEventController(req: Request, res: Response): Promis
 /** Handles GET /api/events requests. */
 export async function listEventsController(_req: Request, res: Response): Promise<void> {
   const events = await listEvents();
+  res.status(200).json({ events });
+}
+
+/** Handles GET /api/events/search requests. */
+export async function searchEventsController(req: Request, res: Response): Promise<void> {
+  const query = searchEventsSchema.parse(req.query);
+  const events = await searchEvents(query);
   res.status(200).json({ events });
 }
 
