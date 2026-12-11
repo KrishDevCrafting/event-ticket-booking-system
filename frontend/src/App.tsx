@@ -1,8 +1,10 @@
 import { Route, Routes } from 'react-router-dom';
 import { Navbar } from './components/Navbar';
 import { AuthProvider } from './context/AuthContext';
+import { AdminPage } from './pages/AdminPage';
 import { EventsPage } from './pages/EventsPage';
 import { LoginPage } from './pages/LoginPage';
+import { MyBookingsPage } from './pages/MyBookingsPage';
 import { RegisterPage } from './pages/RegisterPage';
 
 export function App() {
@@ -15,6 +17,8 @@ export function App() {
             <Route path="/" element={<EventsPage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
+            <Route path="/bookings" element={<MyBookingsPage />} />
+            <Route path="/admin" element={<AdminPage />} />
           </Routes>
         </main>
       </div>

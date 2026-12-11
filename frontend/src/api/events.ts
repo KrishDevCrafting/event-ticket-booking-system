@@ -1,4 +1,9 @@
-import type { BookingItem, EventItem, EventSearchFilters } from '../types/api';
+import type {
+  BookingItem,
+  EventFormPayload,
+  EventItem,
+  EventSearchFilters,
+} from '../types/api';
 import { apiRequest } from './client';
 
 export function fetchEvents(): Promise<{ events: EventItem[] }> {
@@ -19,6 +24,40 @@ export function searchEvents(filters: EventSearchFilters): Promise<{ events: Eve
 
 export function bookEventSeats(eventId: string, seats: number): Promise<{ booking: BookingItem }> {
   return apiRequest<{ booking: BookingItem }>(`/events/${eventId}/book`, {
+    method: 'POST',
+    auth: true,
+    body: { seats },
+  });
+}
+
+export function createEvent(payload: EventFormPayload): Promise<{ event: EventItem }> {
+  return apiRequest<{ event: EventItem }>('/events', {
+    method: 'POST',
+    auth: true,
+    body: payload,
+  });
+}
+
+export function updateEvent(
+  eventId: string,
+  payload: Partial<EventFormPayload>,
+): Promise<{ event: EventItem }> {
+  return apiRequest<{ event: EventItem }>(`/events/${eventId}`, {
+    method: 'PUT',
+    auth: true,
+    body: payload,
+  });
+}
+
+export function deleteEvent(eventId: string): Promise<{ message: string }> {
+  return apiRequest<{ message: string }>(`/events/${eventId}`, {
+    method: 'DELETE',
+    auth: true,
+  });
+}
+
+export function addEventSeats(eventId: string, seats: number): Promise<{ event: EventItem }> {
+  return apiRequest<{ event: EventItem }>(`/events/${eventId}/add-seats`, {
     method: 'POST',
     auth: true,
     body: { seats },
