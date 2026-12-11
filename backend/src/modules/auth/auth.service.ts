@@ -3,7 +3,7 @@ import { Prisma, type User } from '@prisma/client';
 import { AppError } from '../../errors/AppError';
 import { prisma } from '../../lib/prisma';
 import { signAuthToken } from '../../utils/jwt';
-import type { RegisterInput } from './auth.schema';
+import type { LoginInput, RegisterInput } from './auth.schema';
 
 const BCRYPT_SALT_ROUNDS = 10;
 
@@ -63,4 +63,42 @@ export async function registerUser(input: RegisterInput): Promise<{
     }
     throw error;
   }
+}
+
+/** Authenticates an existing user by email and password and returns a signed JWT. */
+export async function loginUser(input: LoginInput): Promise<{
+  user: PublicUser;
+  token: string;
+}> {
+  const user = await prisma.user.findUnique({
+    where: { email: input.email },
+  });
+
+  if (!user) {
+    throw new AppError('Invalid email or password', 401);
+  }
+
+  const passwordValid = await bcrypt.compare(input.password, user.passwordHash);
+  if (!passwordValid) {
+    throw new AppError('Invalid email or password', 401);
+  }
+
+  const token = signAuthToken({ userId: user.id, role: user.role });
+  return {
+    user: toPublicUser(user),
+    token,
+  };
+}
+
+/** Fetches the public profile for an authenticated user ID. */
+export async function getCurrentUser(userId: string): Promise<PublicUser> {
+  const user = await prisma.user.findUnique({
+    where: { id: userId },
+  });
+
+  if (!user) {
+    throw new AppError('User not found', 404);
+  }
+
+  return toPublicUser(user);
 }
