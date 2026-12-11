@@ -38,8 +38,12 @@ export function toEventDto(event: Event): EventDto {
   };
 }
 
-async function findEventOrThrow(id: string): Promise<Event> {
-  const event = await prisma.event.findUnique({ where: { id } });
+/** Fetches an Event by ID using the provided Prisma client/transaction or throws 404. */
+export async function findEventOrThrow(
+  id: string,
+  db: Pick<Prisma.TransactionClient, 'event'> = prisma,
+): Promise<Event> {
+  const event = await db.event.findUnique({ where: { id } });
   if (!event) {
     throw new AppError('Event not found', 404);
   }

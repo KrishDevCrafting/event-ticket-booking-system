@@ -1,7 +1,7 @@
 import type { Booking, BookingStatus } from '@prisma/client';
 import { AppError } from '../../errors/AppError';
 import { prisma } from '../../lib/prisma';
-import { type EventDto, toEventDto } from '../events/events.service';
+import { type EventDto, findEventOrThrow, toEventDto } from '../events/events.service';
 
 /** Public booking DTO with monetary fields serialized as numbers. */
 export interface BookingDto {
@@ -40,10 +40,7 @@ export async function bookEventSeats(
   seats: number,
 ): Promise<BookingDto> {
   return prisma.$transaction(async (tx) => {
-    const event = await tx.event.findUnique({ where: { id: eventId } });
-    if (!event) {
-      throw new AppError('Event not found', 404);
-    }
+    const event = await findEventOrThrow(eventId, tx);
 
     const now = new Date();
     if (event.eventDate <= now) {
@@ -84,10 +81,7 @@ export async function bookEventSeats(
 /** Atomically adds seat capacity to both totalSeats and availableSeats for an event. */
 export async function addEventSeats(eventId: string, seats: number): Promise<EventDto> {
   return prisma.$transaction(async (tx) => {
-    const existing = await tx.event.findUnique({ where: { id: eventId } });
-    if (!existing) {
-      throw new AppError('Event not found', 404);
-    }
+    await findEventOrThrow(eventId, tx);
 
     const updated = await tx.event.update({
       where: { id: eventId },
