@@ -51,3 +51,11 @@ export function requireAdmin(req: Request, _res: Response, next: NextFunction): 
 
   next();
 }
+
+/** Returns the authenticated user claims or throws 401 if missing. */
+export function getAuthenticatedUser(req: Request) {
+  if (!req.user) {
+    throw new AppError('Unauthorized: authentication required', 401);
+  }
+  return req.user;
+}

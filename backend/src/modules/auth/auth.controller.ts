@@ -1,5 +1,5 @@
 import type { Request, Response } from 'express';
-import { AppError } from '../../errors/AppError';
+import { getAuthenticatedUser } from '../../middleware/auth';
 import { loginSchema, registerSchema } from './auth.schema';
 import { getCurrentUser, loginUser, registerUser } from './auth.service';
 
@@ -19,9 +19,7 @@ export async function loginController(req: Request, res: Response): Promise<void
 
 /** Handles GET /api/auth/me requests. */
 export async function meController(req: Request, res: Response): Promise<void> {
-  if (!req.user) {
-    throw new AppError('Unauthorized', 401);
-  }
-  const user = await getCurrentUser(req.user.userId);
+  const { userId } = getAuthenticatedUser(req);
+  const user = await getCurrentUser(userId);
   res.status(200).json({ user });
 }

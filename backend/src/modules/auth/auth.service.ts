@@ -1,8 +1,9 @@
 import bcrypt from 'bcryptjs';
-import { Prisma, type User } from '@prisma/client';
+import type { User } from '@prisma/client';
 import { AppError } from '../../errors/AppError';
 import { prisma } from '../../lib/prisma';
 import { signAuthToken } from '../../utils/jwt';
+import { isUniqueConstraintError } from '../../utils/prismaErrors';
 import type { LoginInput, RegisterInput } from './auth.schema';
 
 const BCRYPT_SALT_ROUNDS = 10;
@@ -16,6 +17,12 @@ export interface PublicUser {
   createdAt: Date;
 }
 
+/** Authenticated session payload returned after registration or login. */
+export interface AuthSession {
+  user: PublicUser;
+  token: string;
+}
+
 function toPublicUser(user: User): PublicUser {
   return {
     id: user.id,
@@ -26,11 +33,16 @@ function toPublicUser(user: User): PublicUser {
   };
 }
 
+function buildAuthSession(user: User): AuthSession {
+  const token = signAuthToken({ userId: user.id, role: user.role });
+  return {
+    user: toPublicUser(user),
+    token,
+  };
+}
+
 /** Registers a new user, hashes their password, and returns a signed JWT. */
-export async function registerUser(input: RegisterInput): Promise<{
-  user: PublicUser;
-  token: string;
-}> {
+export async function registerUser(input: RegisterInput): Promise<AuthSession> {
   // Check uniqueness before hashing so duplicate emails fail fast without wasting bcrypt CPU.
   const existing = await prisma.user.findUnique({
     where: { email: input.email },
@@ -52,13 +64,9 @@ export async function registerUser(input: RegisterInput): Promise<{
       },
     });
 
-    const token = signAuthToken({ userId: created.id, role: created.role });
-    return {
-      user: toPublicUser(created),
-      token,
-    };
+    return buildAuthSession(created);
   } catch (error) {
-    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
+    if (isUniqueConstraintError(error)) {
       throw new AppError('User with this email already exists', 409);
     }
     throw error;
@@ -66,10 +74,7 @@ export async function registerUser(input: RegisterInput): Promise<{
 }
 
 /** Authenticates an existing user by email and password and returns a signed JWT. */
-export async function loginUser(input: LoginInput): Promise<{
-  user: PublicUser;
-  token: string;
-}> {
+export async function loginUser(input: LoginInput): Promise<AuthSession> {
   const user = await prisma.user.findUnique({
     where: { email: input.email },
   });
@@ -83,11 +88,7 @@ export async function loginUser(input: LoginInput): Promise<{
     throw new AppError('Invalid email or password', 401);
   }
 
-  const token = signAuthToken({ userId: user.id, role: user.role });
-  return {
-    user: toPublicUser(user),
-    token,
-  };
+  return buildAuthSession(user);
 }
 
 /** Fetches the public profile for an authenticated user ID. */
