@@ -21,5 +21,9 @@ app.use('/api/auth', authRouter);
 app.use('/api/events', eventsRouter);
 app.use('/api/bookings', bookingsRouter);
 
+app.use((_req, res) => {
+  res.status(404).json({ error: 'Route not found' });
+});
+
 app.use(errorHandler);
 
