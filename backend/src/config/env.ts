@@ -15,7 +15,7 @@ function requireEnv(key: string): string {
 export const env = {
   nodeEnv: process.env.NODE_ENV ?? 'development',
   port: Number(process.env.PORT ?? 4000),
-  databaseUrl: requireEnv('DATABASE_URL'),
+  databaseUrl: process.env.DATABASE_URL ?? process.env.DATABASE_URL_POOLED ?? requireEnv('DATABASE_URL'),
   jwtSecret: requireEnv('JWT_SECRET'),
   jwtExpiresIn: process.env.JWT_EXPIRES_IN ?? '7d',
   corsOrigin: process.env.CORS_ORIGIN ?? 'http://localhost:5173',

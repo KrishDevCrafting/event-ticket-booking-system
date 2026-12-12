@@ -7,10 +7,27 @@ import { authRouter } from './modules/auth/auth.routes';
 import { bookingsRouter } from './modules/bookings/bookings.routes';
 import { eventsRouter } from './modules/events/events.routes';
 
-const allowedOrigins = env.corsOrigin
-  .split(',')
-  .map((origin) => origin.trim())
-  .filter(Boolean);
+export function resolveCorsOrigins(
+  corsOrigin: string,
+  envMap: Record<string, string | undefined> = process.env,
+): string[] {
+  const configuredOrigins = corsOrigin
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean);
+
+  const vercelHosts = [
+    envMap.VERCEL_URL,
+    envMap.VERCEL_BRANCH_URL,
+    envMap.VERCEL_PROJECT_PRODUCTION_URL,
+  ]
+    .filter((host): host is string => Boolean(host?.trim()))
+    .map((host) => `https://${host.trim()}`);
+
+  return Array.from(new Set([...configuredOrigins, ...vercelHosts]));
+}
+
+const allowedOrigins = resolveCorsOrigins(env.corsOrigin);
 
 export const app = express();
 
@@ -31,4 +48,6 @@ app.use((_req, res) => {
 });
 
 app.use(errorHandler);
+
+export default app;
 
