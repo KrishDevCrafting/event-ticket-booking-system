@@ -149,11 +149,11 @@ Frontend runs at `http://localhost:5173` and proxies `/api/*` requests to `http:
 - **Code Coverage:** **95.79% Statements** | **80.29% Branches** | **100% Functions** | **95.75% Lines** (`bookings` module at **98.59% Statements / 100% Functions**).
 
 ### Frontend Component & Flow Suite (`cd frontend && npm test`)
-- **4 / 4 test files passed · 12 / 12 tests passed**:
+- **4 / 4 test files passed · 13 / 13 tests passed**:
   - `src/tests/auth.test.tsx` (4 tests)
   - `src/tests/events-and-booking.test.tsx` (3 tests)
   - `src/tests/bookings-and-admin.test.tsx` (2 tests)
-  - `src/tests/theme-and-stagepass.test.tsx` (3 tests)
+  - `src/tests/theme-and-stagepass.test.tsx` (4 tests)
 
 ---
 
