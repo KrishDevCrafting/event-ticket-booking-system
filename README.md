@@ -146,7 +146,7 @@ Frontend runs at `http://localhost:5173` and proxies `/api/*` requests to `http:
   - `tests/bookings.book-and-seats.test.ts` (10 tests — includes concurrent `Promise.all` oversell protection & price snapshot invariance)
   - `tests/bookings.me-and-cancel.test.ts` (7 tests — includes concurrent double-cancel protection & pre-event cutoff)
   - `tests/health.test.ts` (2 tests)
-- **Code Coverage:** **96.07% Statements** | **81.02% Branches** | **100% Functions** | **96.03% Lines** (`bookings` module at **100%** across all 4 metrics).
+- **Code Coverage:** **95.79% Statements** | **80.29% Branches** | **100% Functions** | **95.75% Lines** (`bookings` module at **98.59% Statements / 100% Functions**).
 
 ### Frontend Component & Flow Suite (`cd frontend && npm test`)
 - **4 / 4 test files passed · 12 / 12 tests passed**:
@@ -169,3 +169,4 @@ Frontend runs at `http://localhost:5173` and proxies `/api/*` requests to `http:
   - Manually tested the running application in Chrome, raised UX questions (such as diagnosing viewport fit vs mouse scrolling on `/register`), and selected the custom **StagePass** emerald/coral dual-theme UI.
   - Verified fixes caught during TDD & browser testing (controlled numeric seat clearing in `BookingModal`, top-layer in-dialog errors in `AdminEventFormModal`, Tailwind v4 `@custom-variant dark` class configuration, and hiding the featured spotlight during active searches).
 - **Full Raw Prompts & Session Log:** See [docs/AI_PROMPTS_TRANSCRIPT.md](docs/AI_PROMPTS_TRANSCRIPT.md).
+
