@@ -16,7 +16,7 @@ export function RegisterPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
-    document.title = 'Create Account | EventPass';
+    document.title = 'Create Account | StagePass';
   }, []);
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
@@ -36,21 +36,27 @@ export function RegisterPage() {
   return (
     <AuthCard
       title="Create your account"
-      subtitle="Join EventPass to reserve seats or manage events as an organizer."
+      subtitle="Join StagePass to reserve seats or manage events as an organizer."
       error={error}
       footer={
         <>
           Already have an account?{' '}
-          <Link to="/login" className="font-semibold text-indigo-700 hover:underline">
+          <Link
+            to="/login"
+            className="font-semibold text-light-primary hover:underline dark:text-dark-primary"
+          >
             Sign in
           </Link>
         </>
       }
     >
-      <form onSubmit={handleSubmit} className="mt-6 space-y-5">
+      <form onSubmit={handleSubmit} className="mt-6 space-y-4">
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="register-name" className="text-sm font-semibold text-slate-800">
-            Full Name <span aria-hidden="true" className="text-rose-600">*</span>
+          <label
+            htmlFor="register-name"
+            className="text-sm font-semibold text-light-on-surface dark:text-dark-on-surface"
+          >
+            Full Name <span aria-hidden="true" className="text-light-error dark:text-dark-error">*</span>
           </label>
           <input
             id="register-name"
@@ -61,13 +67,16 @@ export function RegisterPage() {
             autoComplete="name"
             enterKeyHint="next"
             required
-            className="min-h-12 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-base text-slate-900 shadow-xs transition focus:border-indigo-600"
+            className="min-h-11 w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2 text-base text-light-on-surface focus:border-light-primary dark:border-dark-outline-variant dark:bg-dark-surface-container dark:text-dark-on-surface dark:focus:border-dark-primary"
           />
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="register-email" className="text-sm font-semibold text-slate-800">
-            Email <span aria-hidden="true" className="text-rose-600">*</span>
+          <label
+            htmlFor="register-email"
+            className="text-sm font-semibold text-light-on-surface dark:text-dark-on-surface"
+          >
+            Email <span aria-hidden="true" className="text-light-error dark:text-dark-error">*</span>
           </label>
           <input
             id="register-email"
@@ -79,7 +88,7 @@ export function RegisterPage() {
             spellCheck={false}
             enterKeyHint="next"
             required
-            className="min-h-12 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-base text-slate-900 shadow-xs transition focus:border-indigo-600"
+            className="min-h-11 w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2 text-base text-light-on-surface focus:border-light-primary dark:border-dark-outline-variant dark:bg-dark-surface-container dark:text-dark-on-surface dark:focus:border-dark-primary"
           />
         </div>
 
@@ -95,27 +104,29 @@ export function RegisterPage() {
         />
 
         <fieldset className="space-y-2">
-          <legend className="text-sm font-semibold text-slate-800">Account Role</legend>
+          <legend className="text-sm font-semibold text-light-on-surface dark:text-dark-on-surface">
+            Account Role
+          </legend>
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-            <label className="flex min-h-12 cursor-pointer items-center gap-2.5 rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium text-slate-800 has-[:checked]:border-indigo-600 has-[:checked]:bg-indigo-50">
+            <label className="flex min-h-11 cursor-pointer items-center gap-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2 text-sm font-medium text-light-on-surface has-[:checked]:border-light-primary has-[:checked]:bg-light-surface-variant/60 dark:border-dark-outline-variant dark:bg-dark-surface-container dark:text-dark-on-surface dark:has-[:checked]:border-dark-primary dark:has-[:checked]:bg-dark-surface-container-high">
               <input
                 type="radio"
                 name="role"
                 value="USER"
                 checked={role === 'USER'}
                 onChange={() => setRole('USER')}
-                className="h-4 w-4 accent-indigo-600"
+                className="h-4 w-4 accent-[#005F49] dark:accent-[#7CD8B8]"
               />
               <span>User (Attendee)</span>
             </label>
-            <label className="flex min-h-12 cursor-pointer items-center gap-2.5 rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium text-slate-800 has-[:checked]:border-amber-600 has-[:checked]:bg-amber-50">
+            <label className="flex min-h-11 cursor-pointer items-center gap-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2 text-sm font-medium text-light-on-surface has-[:checked]:border-light-secondary has-[:checked]:bg-light-secondary-container/25 dark:border-dark-outline-variant dark:bg-dark-surface-container dark:text-dark-on-surface dark:has-[:checked]:border-dark-secondary dark:has-[:checked]:bg-dark-secondary-container/35">
               <input
                 type="radio"
                 name="role"
                 value="ADMIN"
                 checked={role === 'ADMIN'}
                 onChange={() => setRole('ADMIN')}
-                className="h-4 w-4 accent-amber-600"
+                className="h-4 w-4 accent-[#9A442D] dark:accent-[#FFB4A1]"
               />
               <span>Admin (Organizer)</span>
             </label>
@@ -125,7 +136,7 @@ export function RegisterPage() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="min-h-12 w-full rounded-xl bg-indigo-600 px-4 py-3 text-base font-semibold text-white shadow-sm transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
+          className="min-h-11 w-full rounded bg-light-primary px-4 py-2.5 text-sm font-semibold text-light-on-primary transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-dark-primary dark:text-dark-on-primary"
         >
           {isSubmitting ? 'Creating account...' : 'Create Account'}
         </button>

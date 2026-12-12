@@ -38,6 +38,9 @@ interface AdminEventFormModalProps {
   onSave: (payload: EventFormPayload, existingId?: string) => Promise<void>;
 }
 
+const inputClasses =
+  'min-h-10 rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 text-sm text-light-on-surface focus:border-light-primary dark:border-dark-outline-variant dark:bg-dark-surface-container-low dark:text-dark-on-surface dark:focus:border-dark-primary';
+
 export function AdminEventFormModal({
   open,
   editingEvent,
@@ -102,8 +105,11 @@ export function AdminEventFormModal({
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div className="flex flex-col gap-1">
-            <label htmlFor="admin-event-code" className="text-xs font-semibold text-slate-700">
-              Event Code <span aria-hidden="true" className="text-rose-600">*</span>
+            <label
+              htmlFor="admin-event-code"
+              className="text-xs font-semibold text-light-on-surface-variant dark:text-dark-on-surface-variant"
+            >
+              Event Code <span aria-hidden="true" className="text-light-error dark:text-dark-error">*</span>
             </label>
             <input
               id="admin-event-code"
@@ -113,13 +119,16 @@ export function AdminEventFormModal({
               onChange={(e) => setDraft({ ...draft, eventCode: e.target.value })}
               autoFocus
               required
-              className="min-h-11 rounded-xl border border-slate-300 px-3 text-sm"
+              className={inputClasses}
             />
           </div>
 
           <div className="flex flex-col gap-1">
-            <label htmlFor="admin-event-category" className="text-xs font-semibold text-slate-700">
-              Category <span aria-hidden="true" className="text-rose-600">*</span>
+            <label
+              htmlFor="admin-event-category"
+              className="text-xs font-semibold text-light-on-surface-variant dark:text-dark-on-surface-variant"
+            >
+              Category <span aria-hidden="true" className="text-light-error dark:text-dark-error">*</span>
             </label>
             <input
               id="admin-event-category"
@@ -128,14 +137,17 @@ export function AdminEventFormModal({
               value={draft.category}
               onChange={(e) => setDraft({ ...draft, category: e.target.value })}
               required
-              className="min-h-11 rounded-xl border border-slate-300 px-3 text-sm"
+              className={inputClasses}
             />
           </div>
         </div>
 
         <div className="flex flex-col gap-1">
-          <label htmlFor="admin-event-name" className="text-xs font-semibold text-slate-700">
-            Event Name <span aria-hidden="true" className="text-rose-600">*</span>
+          <label
+            htmlFor="admin-event-name"
+            className="text-xs font-semibold text-light-on-surface-variant dark:text-dark-on-surface-variant"
+          >
+            Event Name <span aria-hidden="true" className="text-light-error dark:text-dark-error">*</span>
           </label>
           <input
             id="admin-event-name"
@@ -144,13 +156,16 @@ export function AdminEventFormModal({
             value={draft.name}
             onChange={(e) => setDraft({ ...draft, name: e.target.value })}
             required
-            className="min-h-11 rounded-xl border border-slate-300 px-3 text-sm"
+            className={inputClasses}
           />
         </div>
 
         <div className="flex flex-col gap-1">
-          <label htmlFor="admin-event-venue" className="text-xs font-semibold text-slate-700">
-            Venue <span aria-hidden="true" className="text-rose-600">*</span>
+          <label
+            htmlFor="admin-event-venue"
+            className="text-xs font-semibold text-light-on-surface-variant dark:text-dark-on-surface-variant"
+          >
+            Venue <span aria-hidden="true" className="text-light-error dark:text-dark-error">*</span>
           </label>
           <input
             id="admin-event-venue"
@@ -159,13 +174,16 @@ export function AdminEventFormModal({
             value={draft.venue}
             onChange={(e) => setDraft({ ...draft, venue: e.target.value })}
             required
-            className="min-h-11 rounded-xl border border-slate-300 px-3 text-sm"
+            className={inputClasses}
           />
         </div>
 
         <div className="flex flex-col gap-1">
-          <label htmlFor="admin-event-date" className="text-xs font-semibold text-slate-700">
-            Event Date & Time <span aria-hidden="true" className="text-rose-600">*</span>
+          <label
+            htmlFor="admin-event-date"
+            className="text-xs font-semibold text-light-on-surface-variant dark:text-dark-on-surface-variant"
+          >
+            Event Date & Time <span aria-hidden="true" className="text-light-error dark:text-dark-error">*</span>
           </label>
           <input
             id="admin-event-date"
@@ -174,14 +192,17 @@ export function AdminEventFormModal({
             value={draft.eventDate}
             onChange={(e) => setDraft({ ...draft, eventDate: e.target.value })}
             required
-            className="min-h-11 rounded-xl border border-slate-300 px-3 text-sm"
+            className={inputClasses}
           />
         </div>
 
         <div className="grid grid-cols-2 gap-4">
           <div className="flex flex-col gap-1">
-            <label htmlFor="admin-event-seats" className="text-xs font-semibold text-slate-700">
-              Total Seats <span aria-hidden="true" className="text-rose-600">*</span>
+            <label
+              htmlFor="admin-event-seats"
+              className="text-xs font-semibold text-light-on-surface-variant dark:text-dark-on-surface-variant"
+            >
+              Total Seats <span aria-hidden="true" className="text-light-error dark:text-dark-error">*</span>
             </label>
             <input
               id="admin-event-seats"
@@ -191,13 +212,16 @@ export function AdminEventFormModal({
               value={draft.totalSeats}
               onChange={(e) => setDraft({ ...draft, totalSeats: e.target.value })}
               required
-              className="min-h-11 rounded-xl border border-slate-300 px-3 text-sm"
+              className={inputClasses}
             />
           </div>
 
           <div className="flex flex-col gap-1">
-            <label htmlFor="admin-event-price" className="text-xs font-semibold text-slate-700">
-              Ticket Price (₹) <span aria-hidden="true" className="text-rose-600">*</span>
+            <label
+              htmlFor="admin-event-price"
+              className="text-xs font-semibold text-light-on-surface-variant dark:text-dark-on-surface-variant"
+            >
+              Ticket Price (₹) <span aria-hidden="true" className="text-light-error dark:text-dark-error">*</span>
             </label>
             <input
               id="admin-event-price"
@@ -208,13 +232,16 @@ export function AdminEventFormModal({
               value={draft.ticketPrice}
               onChange={(e) => setDraft({ ...draft, ticketPrice: e.target.value })}
               required
-              className="min-h-11 rounded-xl border border-slate-300 px-3 text-sm"
+              className={inputClasses}
             />
           </div>
         </div>
 
         <div className="flex flex-col gap-1">
-          <label htmlFor="admin-event-desc" className="text-xs font-semibold text-slate-700">
+          <label
+            htmlFor="admin-event-desc"
+            className="text-xs font-semibold text-light-on-surface-variant dark:text-dark-on-surface-variant"
+          >
             Description
           </label>
           <textarea
@@ -223,22 +250,22 @@ export function AdminEventFormModal({
             rows={2}
             value={draft.description}
             onChange={(e) => setDraft({ ...draft, description: e.target.value })}
-            className="rounded-xl border border-slate-300 px-3 py-2 text-sm"
+            className="rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-sm text-light-on-surface focus:border-light-primary dark:border-dark-outline-variant dark:bg-dark-surface-container-low dark:text-dark-on-surface dark:focus:border-dark-primary"
           />
         </div>
 
-        <div className="flex justify-end gap-2 pt-2">
+        <div className="flex justify-end gap-2 border-t border-light-outline-variant pt-4 dark:border-dark-outline-variant">
           <button
             type="button"
             onClick={onClose}
-            className="min-h-11 rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700"
+            className="min-h-10 rounded border border-light-outline-variant bg-light-surface-container-lowest px-4 py-2 text-sm font-semibold text-light-on-surface hover:bg-light-surface-container dark:border-dark-outline-variant dark:bg-dark-surface-container-low dark:text-dark-on-surface"
           >
             Cancel
           </button>
           <button
             type="submit"
             disabled={isSaving}
-            className="min-h-11 rounded-xl bg-indigo-600 px-5 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60"
+            className="min-h-10 rounded bg-light-primary px-5 py-2 text-sm font-semibold text-light-on-primary hover:opacity-90 disabled:opacity-60 dark:bg-dark-primary dark:text-dark-on-primary"
           >
             {isSaving ? 'Saving...' : 'Save Event'}
           </button>

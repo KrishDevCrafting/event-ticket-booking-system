@@ -95,7 +95,7 @@ describe('Events Dashboard, Search Filters, and Booking Flow', () => {
       </MemoryRouter>,
     );
 
-    expect(await screen.findByText('After Hours Live')).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'After Hours Live' })).toBeInTheDocument();
 
     const availableCard = screen.getByRole('article', { name: /after hours live/i });
     expect(within(availableCard).getByRole('button', { name: /book tickets/i })).toBeEnabled();

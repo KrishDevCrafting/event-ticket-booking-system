@@ -11,9 +11,13 @@ interface AuthCardProps {
 
 export function AuthCard({ title, subtitle, error, children, footer }: AuthCardProps) {
   return (
-    <div className="mx-auto max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-      <h1 className="text-2xl font-bold tracking-tight text-slate-900">{title}</h1>
-      <p className="mt-1 text-sm text-slate-600">{subtitle}</p>
+    <div className="mx-auto max-w-md rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-6 dark:border-dark-outline-variant dark:bg-dark-surface-container-low sm:p-8">
+      <h1 className="font-headline text-2xl font-bold tracking-tight text-light-on-surface dark:text-dark-on-surface">
+        {title}
+      </h1>
+      <p className="mt-1 text-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        {subtitle}
+      </p>
 
       {error && (
         <div className="mt-4">
@@ -23,7 +27,9 @@ export function AuthCard({ title, subtitle, error, children, footer }: AuthCardP
 
       {children}
 
-      <p className="mt-6 text-center text-sm text-slate-600">{footer}</p>
+      <p className="mt-6 text-center text-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        {footer}
+      </p>
     </div>
   );
 }

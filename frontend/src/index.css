@@ -1,9 +1,69 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-headline: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-title: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-label: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Fira Code", ui-monospace, SFMono-Regular, monospace;
+
+  --color-brand-emerald: #0D7A5F;
+  --color-brand-coral: #E07A5F;
+
+  --color-light-primary: #005F49;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #0D7A5F;
+  --color-light-on-primary-container: #A8FFDF;
+  --color-light-secondary: #9A442D;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #FC9174;
+  --color-light-on-secondary-container: #742814;
+  --color-light-error: #BA1A1A;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #93000A;
+  --color-light-surface: #F6FAF6;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F0F5F0;
+  --color-light-surface-container: #EBEFEB;
+  --color-light-surface-container-high: #E5E9E5;
+  --color-light-surface-variant: #D9E5DE;
+  --color-light-on-surface: #181D1A;
+  --color-light-on-surface-variant: #3E4944;
+  --color-light-outline: #6E7A74;
+  --color-light-outline-variant: #BDC9C2;
+
+  --color-dark-primary: #7CD8B8;
+  --color-dark-on-primary: #00382A;
+  --color-dark-primary-container: #0D7A5F;
+  --color-dark-on-primary-container: #A8FFDF;
+  --color-dark-secondary: #FFB4A1;
+  --color-dark-on-secondary: #5D1805;
+  --color-dark-secondary-container: #7F301B;
+  --color-dark-on-secondary-container: #FFA087;
+  --color-dark-error: #FFB4AB;
+  --color-dark-error-container: #93000A;
+  --color-dark-on-error-container: #FFDAD6;
+  --color-dark-surface: #101412;
+  --color-dark-surface-container-lowest: #0A0F0D;
+  --color-dark-surface-container-low: #181D1A;
+  --color-dark-surface-container: #1C211E;
+  --color-dark-surface-container-high: #262B29;
+  --color-dark-on-surface: #DFE4DF;
+  --color-dark-on-surface-variant: #BDC9C2;
+  --color-dark-outline: #88938D;
+  --color-dark-outline-variant: #3E4944;
+}
 
 @layer base {
   :where(a:any-link, button, input, select, textarea):focus-visible {
-    outline: 3px solid #2563eb;
+    outline: 3px solid #005F49;
     outline-offset: 2px;
+  }
+
+  .dark :where(a:any-link, button, input, select, textarea):focus-visible {
+    outline-color: #7CD8B8;
   }
 
   dialog:modal {
@@ -13,7 +73,7 @@
   dialog::backdrop {
     overflow: hidden;
     overscroll-behavior: contain;
-    background-color: rgba(15, 23, 42, 0.55);
+    background-color: rgba(10, 15, 13, 0.7);
     backdrop-filter: blur(3px);
   }
 }
@@ -29,4 +89,3 @@
   border: 0 !important;
   white-space: nowrap !important;
 }
-

@@ -34,7 +34,7 @@ export function AdminPage() {
   const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
-    document.title = 'Admin Panel | EventPass';
+    document.title = 'Admin Panel | StagePass';
     if (!user || user.role !== 'ADMIN') {
       setIsLoading(false);
       return;
@@ -48,15 +48,20 @@ export function AdminPage() {
 
   if (!isHydrating && (!user || user.role !== 'ADMIN')) {
     return (
-      <div className="mx-auto max-w-lg rounded-2xl border border-amber-200 bg-amber-50 p-8 text-center">
-        <ShieldAlert className="mx-auto h-10 w-10 text-amber-700" aria-hidden="true" />
-        <h1 className="mt-3 text-2xl font-bold text-slate-900">Admin Access Required</h1>
-        <p className="mt-1 text-sm text-slate-700">
+      <div className="mx-auto max-w-lg rounded-md border border-light-secondary/40 bg-light-surface-container-lowest p-8 text-center dark:border-dark-secondary/40 dark:bg-dark-surface-container-low">
+        <ShieldAlert
+          className="mx-auto h-10 w-10 text-light-secondary dark:text-dark-secondary"
+          aria-hidden="true"
+        />
+        <h1 className="mt-3 font-headline text-2xl font-bold text-light-on-surface dark:text-dark-on-surface">
+          Admin Access Required
+        </h1>
+        <p className="mt-1 text-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
           Please sign in with an Admin account to create events or manage seat inventory.
         </p>
         <Link
           to="/"
-          className="mt-5 inline-flex min-h-11 items-center rounded-xl bg-indigo-600 px-5 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+          className="mt-5 inline-flex min-h-10 items-center rounded bg-light-primary px-5 py-2 text-sm font-semibold text-light-on-primary hover:opacity-90 dark:bg-dark-primary dark:text-dark-on-primary"
         >
           Back to Events
         </Link>
@@ -115,10 +120,10 @@ export function AdminPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">
+          <h1 className="font-headline text-3xl font-bold tracking-tight text-light-on-surface dark:text-dark-on-surface">
             Admin Event Console
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
             Create events, update pricing or venues, expand seat capacity, and remove listings.
           </p>
         </div>
@@ -129,7 +134,7 @@ export function AdminPage() {
             setEditingEvent(null);
             setFormOpen(true);
           }}
-          className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-xs hover:bg-indigo-700"
+          className="inline-flex min-h-10 items-center gap-2 rounded bg-light-primary px-4 py-2 text-sm font-semibold text-light-on-primary transition-opacity hover:opacity-90 dark:bg-dark-primary dark:text-dark-on-primary"
         >
           <Plus className="h-4 w-4" aria-hidden="true" />
           <span>Create Event</span>
@@ -140,10 +145,12 @@ export function AdminPage() {
       {error && <AlertBanner variant="error" message={error} />}
 
       {isLoading ? (
-        <div className="h-48 animate-pulse rounded-2xl border border-slate-200 bg-white" />
+        <div className="h-48 animate-pulse rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container-low" />
       ) : events.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center">
-          <p className="text-base font-semibold text-slate-800">No events configured yet</p>
+        <div className="rounded-md border border-dashed border-light-outline-variant bg-light-surface-container-lowest p-10 text-center dark:border-dark-outline-variant dark:bg-dark-surface-container-low">
+          <p className="font-headline text-base font-semibold text-light-on-surface dark:text-dark-on-surface">
+            No events configured yet
+          </p>
         </div>
       ) : (
         <div className="space-y-3">
@@ -153,24 +160,27 @@ export function AdminPage() {
               <article
                 key={event.id}
                 aria-labelledby={titleId}
-                className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs lg:flex-row lg:items-center"
+                className="flex flex-col justify-between gap-4 rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-5 dark:border-dark-outline-variant dark:bg-dark-surface-container-low lg:flex-row lg:items-center"
               >
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono text-xs font-bold text-indigo-700">
+                    <span className="font-mono text-xs font-medium text-light-primary dark:text-dark-primary">
                       {event.eventCode}
                     </span>
-                    <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-700">
+                    <span className="rounded-full bg-light-surface-container px-2.5 py-0.5 text-xs font-semibold text-light-on-surface-variant dark:bg-dark-surface-container-high dark:text-dark-on-surface-variant">
                       {event.category}
                     </span>
                   </div>
-                  <h2 id={titleId} className="mt-1 text-lg font-bold text-slate-900">
+                  <h2
+                    id={titleId}
+                    className="mt-1 font-headline text-lg font-semibold text-light-on-surface dark:text-dark-on-surface"
+                  >
                     {event.name}
                   </h2>
-                  <p className="mt-1 text-sm text-slate-600">
+                  <p className="mt-1 text-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
                     {formatEventDate(event.eventDate)} · {event.venue}
                   </p>
-                  <p className="mt-1 text-sm font-medium text-slate-800">
+                  <p className="mt-1 text-sm font-medium tabular-nums text-light-on-surface dark:text-dark-on-surface">
                     {event.availableSeats} / {event.totalSeats} seats left ·{' '}
                     {formatCurrency(event.ticketPrice)}
                   </p>
@@ -184,7 +194,7 @@ export function AdminPage() {
                       setSeatsTarget(event);
                       setAdditionalSeats('10');
                     }}
-                    className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50 px-3.5 py-2 text-sm font-semibold text-indigo-800 hover:bg-indigo-100"
+                    className="inline-flex min-h-10 items-center gap-1.5 rounded border border-light-primary/35 bg-light-surface-variant/60 px-3.5 py-2 text-sm font-semibold text-light-primary hover:bg-light-surface-variant dark:border-dark-primary/35 dark:bg-dark-surface-container-high dark:text-dark-primary"
                   >
                     <Users className="h-4 w-4" aria-hidden="true" />
                     <span>Add Seats</span>
@@ -195,14 +205,14 @@ export function AdminPage() {
                       setEditingEvent(event);
                       setFormOpen(true);
                     }}
-                    className="min-h-11 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100"
+                    className="min-h-10 rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2 text-sm font-semibold text-light-on-surface hover:bg-light-surface-container dark:border-dark-outline-variant dark:bg-dark-surface-container dark:text-dark-on-surface dark:hover:bg-dark-surface-container-high"
                   >
                     Edit
                   </button>
                   <button
                     type="button"
                     onClick={() => setDeleteTarget(event)}
-                    className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-sm font-semibold text-rose-800 hover:bg-rose-100"
+                    className="inline-flex min-h-10 items-center gap-1.5 rounded border border-light-error/35 bg-light-error-container/60 px-3.5 py-2 text-sm font-semibold text-light-on-error-container hover:bg-light-error-container dark:border-dark-error/35 dark:bg-dark-error-container/60 dark:text-dark-on-error-container"
                   >
                     <Trash2 className="h-4 w-4" aria-hidden="true" />
                     <span>Delete</span>
@@ -230,8 +240,11 @@ export function AdminPage() {
           {seatsError && <AlertBanner variant="error" message={seatsError} />}
 
           <div className="flex flex-col gap-1">
-            <label htmlFor="add-seats-input" className="text-sm font-semibold text-slate-800">
-              Additional Seats <span aria-hidden="true" className="text-rose-600">*</span>
+            <label
+              htmlFor="add-seats-input"
+              className="text-sm font-semibold text-light-on-surface dark:text-dark-on-surface"
+            >
+              Additional Seats <span aria-hidden="true" className="text-light-error dark:text-dark-error">*</span>
             </label>
             <input
               id="add-seats-input"
@@ -242,7 +255,7 @@ export function AdminPage() {
               onChange={(e) => setAdditionalSeats(e.target.value)}
               autoFocus
               required
-              className="min-h-12 rounded-xl border border-slate-300 px-3.5 text-base"
+              className="min-h-11 rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 text-base text-light-on-surface dark:border-dark-outline-variant dark:bg-dark-surface-container-low dark:text-dark-on-surface"
             />
           </div>
 
@@ -250,14 +263,14 @@ export function AdminPage() {
             <button
               type="button"
               onClick={() => setSeatsTarget(null)}
-              className="min-h-11 rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700"
+              className="min-h-10 rounded border border-light-outline-variant bg-light-surface-container-lowest px-4 py-2 text-sm font-semibold text-light-on-surface dark:border-dark-outline-variant dark:bg-dark-surface-container-low dark:text-dark-on-surface"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isAddingSeats}
-              className="min-h-11 rounded-xl bg-indigo-600 px-5 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60"
+              className="min-h-10 rounded bg-light-primary px-5 py-2 text-sm font-semibold text-light-on-primary hover:opacity-90 disabled:opacity-60 dark:bg-dark-primary dark:text-dark-on-primary"
             >
               {isAddingSeats ? 'Saving...' : 'Save Seats'}
             </button>
@@ -272,16 +285,19 @@ export function AdminPage() {
       >
         {deleteTarget && (
           <div className="space-y-4">
-            <p className="text-sm text-slate-700">
+            <p className="text-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
               Are you sure you want to permanently delete{' '}
-              <span className="font-semibold">{deleteTarget.name}</span> ({deleteTarget.eventCode})?
+              <span className="font-semibold text-light-on-surface dark:text-dark-on-surface">
+                {deleteTarget.name}
+              </span>{' '}
+              (<span className="font-mono">{deleteTarget.eventCode}</span>)?
             </p>
             <div className="flex justify-end gap-2">
               <button
                 type="button"
                 autoFocus
                 onClick={() => setDeleteTarget(null)}
-                className="min-h-11 rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700"
+                className="min-h-10 rounded border border-light-outline-variant bg-light-surface-container-lowest px-4 py-2 text-sm font-semibold text-light-on-surface dark:border-dark-outline-variant dark:bg-dark-surface-container-low dark:text-dark-on-surface"
               >
                 Keep Event
               </button>
@@ -289,7 +305,7 @@ export function AdminPage() {
                 type="button"
                 disabled={isDeleting}
                 onClick={handleConfirmDelete}
-                className="min-h-11 rounded-xl bg-rose-600 px-4 py-2 text-sm font-semibold text-white hover:bg-rose-700 disabled:opacity-60"
+                className="min-h-10 rounded bg-light-error px-4 py-2 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-60"
               >
                 {isDeleting ? 'Deleting...' : 'Confirm Delete'}
               </button>

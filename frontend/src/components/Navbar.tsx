@@ -1,9 +1,11 @@
-import { CalendarDays, LogOut, ShieldCheck, Ticket } from 'lucide-react';
+import { CalendarDays, LogOut, Moon, ShieldCheck, Sun, Ticket, User } from 'lucide-react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 
 export function Navbar() {
   const { user, logout } = useAuth();
+  const { theme, toggleTheme } = useTheme();
   const navigate = useNavigate();
 
   function handleLogout() {
@@ -11,31 +13,33 @@ export function Navbar() {
     navigate('/');
   }
 
+  const isDark = theme === 'dark';
+
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-    `inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold transition ${
+    `inline-flex min-h-11 items-center gap-1.5 border-b-2 px-1 py-2 text-sm font-semibold transition-colors duration-100 ease-out ${
       isActive
-        ? 'bg-indigo-50 text-indigo-700'
-        : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900'
+        ? 'border-light-primary text-light-primary dark:border-dark-primary dark:text-dark-primary'
+        : 'border-transparent text-light-on-surface-variant hover:text-light-on-surface dark:text-dark-on-surface-variant dark:hover:text-dark-on-surface'
     }`;
 
   return (
-    <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-30 border-b border-light-outline-variant bg-light-surface-container-lowest/95 backdrop-blur dark:border-dark-outline-variant dark:bg-dark-surface-container-low/95">
       <a
         href="#main-content"
-        className="visually-hidden fixed top-2 left-2 z-50 rounded-lg bg-indigo-700 px-4 py-2 text-sm font-semibold text-white shadow-lg"
+        className="visually-hidden fixed top-2 left-2 z-50 rounded bg-light-primary px-4 py-2 text-sm font-semibold text-light-on-primary shadow-lg dark:bg-dark-primary dark:text-dark-on-primary"
       >
         Skip to main content
       </a>
 
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-        <Link to="/" className="flex items-center gap-2.5 text-slate-900">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-sm">
+      <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-4 px-4 py-2.5 sm:px-6">
+        <Link to="/" className="flex items-center gap-2.5 text-light-on-surface dark:text-dark-on-surface">
+          <span className="flex h-9 w-9 items-center justify-center rounded bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary">
             <Ticket className="h-5 w-5" aria-hidden="true" />
           </span>
-          <span className="text-lg font-extrabold tracking-tight">EventPass</span>
+          <span className="font-headline text-xl font-bold tracking-tight">StagePass</span>
         </Link>
 
-        <nav aria-label="Primary" className="flex flex-wrap items-center gap-1.5">
+        <nav aria-label="Primary" className="flex flex-wrap items-center gap-5">
           <NavLink to="/" end className={navLinkClass}>
             <CalendarDays className="h-4 w-4" aria-hidden="true" />
             <span>Events</span>
@@ -57,15 +61,31 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+            className="inline-flex h-10 w-10 items-center justify-center rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface transition-colors duration-100 hover:bg-light-surface-container dark:border-dark-outline-variant dark:bg-dark-surface-container dark:text-dark-on-surface dark:hover:bg-dark-surface-container-high"
+          >
+            {isDark ? (
+              <Sun className="h-4.5 w-4.5" aria-hidden="true" />
+            ) : (
+              <Moon className="h-4.5 w-4.5" aria-hidden="true" />
+            )}
+          </button>
+
           {user ? (
             <>
-              <div className="hidden items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 sm:flex">
-                <span className="text-sm font-semibold text-slate-800">{user.name}</span>
+              <div className="hidden min-h-10 items-center gap-2 rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-1.5 sm:flex dark:border-dark-outline-variant dark:bg-dark-surface-container">
+                <User className="h-4 w-4 text-light-primary dark:text-dark-primary" aria-hidden="true" />
+                <span className="text-sm font-semibold text-light-on-surface dark:text-dark-on-surface">
+                  {user.name}
+                </span>
                 <span
-                  className={`rounded-full px-2 py-0.5 text-xs font-bold ${
+                  className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${
                     user.role === 'ADMIN'
-                      ? 'bg-amber-100 text-amber-800'
-                      : 'bg-indigo-100 text-indigo-700'
+                      ? 'bg-light-secondary-container/40 text-light-secondary dark:bg-dark-secondary-container dark:text-dark-secondary'
+                      : 'bg-light-surface-variant text-light-primary dark:bg-dark-surface-container-high dark:text-dark-primary'
                   }`}
                 >
                   {user.role}
@@ -74,7 +94,7 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-100"
+                className="inline-flex min-h-10 items-center gap-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2 text-sm font-semibold text-light-on-surface transition-colors duration-100 hover:bg-light-surface-container dark:border-dark-outline-variant dark:bg-dark-surface-container dark:text-dark-on-surface dark:hover:bg-dark-surface-container-high"
               >
                 <LogOut className="h-4 w-4" aria-hidden="true" />
                 <span>Log out</span>
@@ -84,13 +104,13 @@ export function Navbar() {
             <>
               <Link
                 to="/login"
-                className="inline-flex min-h-11 items-center rounded-lg px-3.5 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-100"
+                className="inline-flex min-h-10 items-center rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2 text-sm font-semibold text-light-on-surface transition-colors duration-100 hover:bg-light-surface-container dark:border-dark-outline-variant dark:bg-dark-surface-container dark:text-dark-on-surface dark:hover:bg-dark-surface-container-high"
               >
                 Sign In
               </Link>
               <Link
                 to="/register"
-                className="inline-flex min-h-11 items-center rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-xs transition hover:bg-indigo-700"
+                className="inline-flex min-h-10 items-center rounded bg-light-primary px-4 py-2 text-sm font-semibold text-light-on-primary transition-opacity duration-100 hover:opacity-90 dark:bg-dark-primary dark:text-dark-on-primary"
               >
                 Register
               </Link>
