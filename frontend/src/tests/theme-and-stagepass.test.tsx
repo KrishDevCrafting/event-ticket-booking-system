@@ -146,4 +146,22 @@ describe('StagePass Dual-Theme UI and Interactive Controls', () => {
     expect(seatsInput).toHaveValue(1);
     expect(screen.getAllByText(/1,500/).length).toBeGreaterThanOrEqual(1);
   });
+
+  it('applies accessible entrance and hover motion classes and live featured indicator', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => jsonResponse({ events: eventsFixture })),
+    );
+
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <App />
+      </MemoryRouter>,
+    );
+
+    const card = await screen.findByRole('article', { name: /midnight brass ensemble/i });
+    expect(card.className).toContain('animate-stage-enter');
+    expect(card.className).toContain('group');
+    expect(screen.getByTestId('featured-pulse-dot')).toBeInTheDocument();
+  });
 });
