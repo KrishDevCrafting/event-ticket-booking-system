@@ -60,7 +60,7 @@ export function CategoryArtwork({ category, eventCode, muted = false }: Category
     >
       <svg
         aria-hidden="true"
-        className="absolute inset-0 h-full w-full opacity-25"
+        className="absolute inset-0 h-full w-full opacity-25 transition-transform duration-300 ease-out motion-safe:group-hover:scale-[1.04]"
         viewBox="0 0 400 225"
         preserveAspectRatio="none"
       >

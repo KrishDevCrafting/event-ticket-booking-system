@@ -119,12 +119,16 @@ export function EventsPage() {
 
   return (
     <div className="space-y-8">
-      <section className="rounded-md border border-light-outline-variant bg-light-surface-container-low p-6 dark:border-dark-outline-variant dark:bg-dark-surface-container-lowest sm:p-8">
+      <section className="animate-stage-enter rounded-md border border-light-outline-variant bg-light-surface-container-low p-6 dark:border-dark-outline-variant dark:bg-dark-surface-container-lowest sm:p-8">
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
           <div className="flex flex-col gap-5 lg:col-span-7">
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className="inline-flex items-center rounded-full bg-light-primary-container px-2.5 py-1 text-xs font-semibold text-light-on-primary-container">
-                Featured event
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-light-primary-container px-2.5 py-1 text-xs font-semibold text-light-on-primary-container">
+                <span className="relative flex h-2 w-2" data-testid="featured-pulse-dot">
+                  <span className="absolute inline-flex h-full w-full rounded-full bg-light-on-primary-container opacity-75 motion-safe:animate-ping" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-light-on-primary-container" />
+                </span>
+                <span>Featured event</span>
               </span>
               {featuredEvent && (
                 <span className="font-mono text-xs font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
@@ -170,8 +174,8 @@ export function EventsPage() {
           </div>
 
           {!isFiltered && featuredEvent && (
-            <div className="lg:col-span-5">
-              <div className="overflow-hidden rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container">
+            <div className="group lg:col-span-5">
+              <div className="overflow-hidden rounded-md border border-light-outline-variant bg-light-surface-container-lowest transition-[border-color,box-shadow] duration-200 hover:border-light-primary/60 hover:shadow-md dark:border-dark-outline-variant dark:bg-dark-surface-container dark:hover:border-dark-primary/60">
                 <CategoryArtwork
                   category={featuredEvent.category}
                   eventCode={`spot-${featuredEvent.eventCode}`}
@@ -242,10 +246,11 @@ export function EventsPage() {
         </div>
       ) : (
         <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {events.map((event) => (
+          {events.map((event, index) => (
             <EventCard
               key={event.id}
               event={event}
+              index={index}
               isAuthenticated={Boolean(user)}
               onBookClick={handleBookClick}
             />

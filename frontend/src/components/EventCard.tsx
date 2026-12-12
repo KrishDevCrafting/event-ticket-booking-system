@@ -5,11 +5,12 @@ import { CategoryArtwork } from './CategoryArtwork';
 
 interface EventCardProps {
   event: EventItem;
+  index?: number;
   isAuthenticated: boolean;
   onBookClick: (event: EventItem) => void;
 }
 
-export function EventCard({ event, isAuthenticated, onBookClick }: EventCardProps) {
+export function EventCard({ event, index = 0, isAuthenticated, onBookClick }: EventCardProps) {
   const past = isPastEvent(event.eventDate);
   const soldOut = event.availableSeats <= 0;
   const lowSeats = !past && !soldOut && event.availableSeats <= 10;
@@ -27,7 +28,8 @@ export function EventCard({ event, isAuthenticated, onBookClick }: EventCardProp
   return (
     <article
       aria-labelledby={titleId}
-      className="flex h-full flex-col overflow-hidden rounded-md border border-light-outline-variant bg-light-surface-container-lowest transition-colors duration-100 ease-out dark:border-dark-outline-variant dark:bg-dark-surface-container-low"
+      style={{ animationDelay: `${Math.min(index * 45, 225)}ms` }}
+      className="group animate-stage-enter flex h-full flex-col overflow-hidden rounded-md border border-light-outline-variant bg-light-surface-container-lowest transition-[transform,border-color,box-shadow,background-color] duration-200 ease-out hover:border-light-primary/60 hover:shadow-md motion-safe:hover:-translate-y-1 dark:border-dark-outline-variant dark:bg-dark-surface-container-low dark:hover:border-dark-primary/60"
     >
       <CategoryArtwork category={event.category} eventCode={event.eventCode} muted={past} />
 
@@ -83,10 +85,10 @@ export function EventCard({ event, isAuthenticated, onBookClick }: EventCardProp
             type="button"
             disabled={disabled}
             onClick={() => onBookClick(event)}
-            className={`inline-flex min-h-10 items-center justify-center rounded px-5 py-2 text-sm font-semibold transition-opacity duration-100 ${
+            className={`inline-flex min-h-10 items-center justify-center rounded px-5 py-2 text-sm font-semibold transition-[opacity,transform] duration-150 ${
               disabled
                 ? 'cursor-not-allowed bg-light-surface-container-high text-light-on-surface-variant opacity-65 dark:bg-dark-surface-container-high dark:text-dark-on-surface-variant'
-                : 'bg-light-primary text-light-on-primary hover:opacity-90 dark:bg-dark-primary dark:text-dark-on-primary'
+                : 'bg-light-primary text-light-on-primary hover:opacity-90 motion-safe:active:scale-[0.98] dark:bg-dark-primary dark:text-dark-on-primary'
             }`}
           >
             {past

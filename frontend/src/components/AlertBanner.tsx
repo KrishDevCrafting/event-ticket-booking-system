@@ -14,7 +14,7 @@ export function AlertBanner({ variant, message }: AlertBannerProps) {
   return (
     <div
       role={isError ? 'alert' : 'status'}
-      className={`flex items-center gap-2.5 rounded-md border px-4 py-3 text-sm font-medium ${styles}`}
+      className={`animate-stage-enter flex items-center gap-2.5 rounded-md border px-4 py-3 text-sm font-medium ${styles}`}
     >
       {isError ? (
         <AlertCircle className="h-4.5 w-4.5 shrink-0" aria-hidden="true" />
