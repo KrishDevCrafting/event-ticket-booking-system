@@ -116,6 +116,12 @@ export function EventsPage() {
 
   const featuredEvent = useMemo(
     () =>
+      events.find(
+        (ev) =>
+          ev.eventCode === 'MUS-WKND-26' &&
+          !isPastEvent(ev.eventDate) &&
+          ev.availableSeats > 0,
+      ) ??
       events.find((ev) => !isPastEvent(ev.eventDate) && ev.availableSeats > 0) ??
       events[0] ??
       null,
