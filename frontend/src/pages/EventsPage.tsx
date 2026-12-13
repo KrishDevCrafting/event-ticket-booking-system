@@ -179,6 +179,7 @@ export function EventsPage() {
                 <CategoryArtwork
                   category={featuredEvent.category}
                   eventCode={`spot-${featuredEvent.eventCode}`}
+                  priority
                 />
                 <div className="flex items-center justify-between gap-4 border-t border-light-outline-variant p-4 dark:border-dark-outline-variant">
                   <div className="min-w-0">
