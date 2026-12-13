@@ -20,6 +20,7 @@ Per the Incubyte AI Usage Policy, this directory preserves the unmodified, nativ
 | `session-14-image-jaipur.jsonl` | StagePass Jaipur heritage courtyard visual generation subagent (`6c0b80c9...`) | Dec 13, 2026 |
 | `session-15-image-hyderabad.jsonl` | StagePass Hyderabad convention atrium visual generation subagent (`f630d368...`) | Dec 13, 2026 |
 | `session-16-image-kolkata.jsonl` | StagePass Kolkata dev summit visual generation subagent (`58419752...`) | Dec 13, 2026 |
+| `session-17-screenshot-refresh.jsonl` | Live StagePass screenshot capture subagent (`df6c804f...`) | Dec 13, 2026 |
 
 **Permitted Redactions Only (per policy):**
 - Secrets / encrypted tokens / connection strings (`[REDACTED_JWT_SECRET]`, `[REDACTED_TOKEN]`, `postgresql://[REDACTED_DB_URL]`)
