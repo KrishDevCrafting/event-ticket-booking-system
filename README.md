@@ -184,11 +184,11 @@ GitHub Actions CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)) continu
 - **Code Coverage:** **96.26% Statements** | **81.54% Branches** | **100% Functions** | **96.23% Lines** (`bookings` module at **98.75% Statements / 100% Functions**, `events` at **98.42% Statements / 100% Functions**).
 
 ### Frontend Component & Flow Suite (`cd frontend && npm test`)
-- **6 / 6 test files passed · 20 / 20 tests passed**:
+- **6 / 6 test files passed · 21 / 21 tests passed**:
   - `src/tests/auth.test.tsx` (4 tests)
   - `src/tests/events-and-booking.test.tsx` (3 tests)
   - `src/tests/bookings-and-admin.test.tsx` (2 tests)
-  - `src/tests/theme-and-stagepass.test.tsx` (4 tests)
+  - `src/tests/theme-and-stagepass.test.tsx` (5 tests — dual theme persistence, category chips, ticket stepper, Hero flagship spotlight & venue datalist)
   - `src/tests/scroll-animations.test.tsx` (3 tests — `IntersectionObserver` scroll reveals, reduced-motion safety, scroll progress fallback)
   - `src/tests/stagepass-artwork.test.tsx` (4 tests — 12 unique 16:9 WebP photographs with zero repetition, `fetchPriority="high"` hero LCP vs lazy grid cards, error fallback)
 
