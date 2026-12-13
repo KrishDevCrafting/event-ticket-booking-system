@@ -170,4 +170,60 @@ describe('StagePass Dual-Theme UI and Interactive Controls', () => {
     const datalist = document.getElementById(String(datalistId));
     expect(datalist?.querySelectorAll('option').length).toBeGreaterThanOrEqual(2);
   });
+
+  it('spotlights flagship MUS-WKND-26 concert even when earlier club events precede it chronologically', async () => {
+    const earlierIso = new Date(Date.now() + 3 * 24 * 60 * 60 * 1000).toISOString();
+    const laterIso = new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString();
+
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () =>
+        jsonResponse({
+          events: [
+            {
+              id: 'evt-com',
+              eventCode: 'COM-MUM-26',
+              name: 'Late Night Standup',
+              description: 'Comedy set',
+              venue: 'The Habitat, Mumbai',
+              category: 'Comedy',
+              eventDate: earlierIso,
+              totalSeats: 80,
+              availableSeats: 40,
+              ticketPrice: 799,
+              createdAt: earlierIso,
+              updatedAt: earlierIso,
+            },
+            {
+              id: 'evt-wknd',
+              eventCode: 'MUS-WKND-26',
+              name: 'After Hours Til Dawn Tour',
+              description: 'Stadium concert experience',
+              venue: 'DY Patil Stadium, Mumbai',
+              category: 'Music',
+              eventDate: laterIso,
+              totalSeats: 200,
+              availableSeats: 120,
+              ticketPrice: 4999,
+              createdAt: laterIso,
+              updatedAt: laterIso,
+            },
+          ],
+        }),
+      ),
+    );
+
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <App />
+      </MemoryRouter>,
+    );
+
+    expect(await screen.findByText(/MUS-WKND-26 · DY Patil Stadium, Mumbai/)).toBeInTheDocument();
+    expect(screen.queryByText(/COM-MUM-26 · The Habitat, Mumbai/)).not.toBeInTheDocument();
+    expect(screen.getAllByRole('img', { name: /music stage artwork/i })[0]).toHaveAttribute(
+      'src',
+      '/images/concert-wknd.webp',
+    );
+  });
 });
