@@ -20,12 +20,12 @@ const EVENT_CODE_IMAGES: Record<string, string> = {
   'TECH-PG-26': '/images/tech-summit.webp',
   'COM-MUM-26': '/images/comedy-club.webp',
   'SPT-F1-26': '/images/motorsport-sim.webp',
-  'THR-BOM-26': '/images/comedy-club.webp',
-  'SPO-DEL-26': '/images/motorsport-sim.webp',
-  'CON-MAA-26': '/images/vinyl-session.webp',
-  'COM-JAI-26': '/images/comedy-club.webp',
-  'CONF-HYD-26': '/images/tech-summit.webp',
-  'TECH-CCU-26': '/images/workshop-ts.webp',
+  'THR-BOM-26': '/images/theatre-drama.webp',
+  'SPO-DEL-26': '/images/stadium-athletics.webp',
+  'CON-MAA-26': '/images/indie-concert.webp',
+  'COM-JAI-26': '/images/jaipur-courtyard.webp',
+  'CONF-HYD-26': '/images/hyd-tech-hall.webp',
+  'TECH-CCU-26': '/images/kolkata-dev-meetup.webp',
   'MUS-SOLD-26': '/images/vinyl-session.webp',
   'TECH-PAST-26': '/images/workshop-ts.webp',
 };
@@ -59,12 +59,21 @@ const CATEGORY_PRESETS: Array<{ keywords: string[]; theme: CategoryTheme }> = [
     },
   },
   {
-    keywords: ['comedy', 'theatre'],
+    keywords: ['comedy'],
     theme: {
       gradient: 'from-[#422019] via-[#7F301B] to-[#0D4A3A]',
       accent: '#FC9174',
       imageSrc: '/images/comedy-club.webp',
       Icon: Laugh,
+    },
+  },
+  {
+    keywords: ['theatre'],
+    theme: {
+      gradient: 'from-[#3A161E] via-[#6D242E] to-[#0D4A3A]',
+      accent: '#FC9174',
+      imageSrc: '/images/theatre-drama.webp',
+      Icon: Sparkles,
     },
   },
   {
