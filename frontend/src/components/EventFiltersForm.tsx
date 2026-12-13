@@ -1,9 +1,10 @@
 import { RotateCcw, SlidersHorizontal } from 'lucide-react';
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useId, useState, type FormEvent } from 'react';
 import type { EventSearchFilters } from '../types/api';
 
 interface EventFiltersFormProps {
   categories: string[];
+  venues?: string[];
   activeCategory: string;
   externalSearchName?: string;
   onSelectCategory: (category: string) => void;
@@ -24,6 +25,7 @@ const INITIAL_FILTERS: EventSearchFilters = {
 
 export function EventFiltersForm({
   categories,
+  venues = [],
   activeCategory,
   externalSearchName,
   onSelectCategory,
@@ -31,6 +33,7 @@ export function EventFiltersForm({
   onReset,
   isSearching,
 }: EventFiltersFormProps) {
+  const venueListId = useId();
   const [filters, setFilters] = useState<EventSearchFilters>(INITIAL_FILTERS);
 
   useEffect(() => {
@@ -131,11 +134,17 @@ export function EventFiltersForm({
                 id="filter-venue"
                 name="venue"
                 type="text"
+                list={venueListId}
                 value={filters.venue ?? ''}
                 onChange={(e) => updateField('venue', e.target.value)}
-                placeholder="e.g. Mumbai"
+                placeholder="e.g. Mumbai, Hyderabad, Delhi"
                 className="min-h-10 rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 text-sm text-light-on-surface placeholder:text-light-outline focus:border-light-primary dark:border-dark-outline-variant dark:bg-dark-surface-container dark:text-dark-on-surface dark:placeholder:text-dark-outline dark:focus:border-dark-primary"
               />
+              <datalist id={venueListId}>
+                {venues.map((venueOption) => (
+                  <option key={venueOption} value={venueOption} />
+                ))}
+              </datalist>
             </div>
 
             <div className="flex flex-col gap-1">

@@ -20,6 +20,12 @@ const EVENT_CODE_IMAGES: Record<string, string> = {
   'TECH-PG-26': '/images/tech-summit.webp',
   'COM-MUM-26': '/images/comedy-club.webp',
   'SPT-F1-26': '/images/motorsport-sim.webp',
+  'THR-BOM-26': '/images/comedy-club.webp',
+  'SPO-DEL-26': '/images/motorsport-sim.webp',
+  'CON-MAA-26': '/images/vinyl-session.webp',
+  'COM-JAI-26': '/images/comedy-club.webp',
+  'CONF-HYD-26': '/images/tech-summit.webp',
+  'TECH-CCU-26': '/images/workshop-ts.webp',
   'MUS-SOLD-26': '/images/vinyl-session.webp',
   'TECH-PAST-26': '/images/workshop-ts.webp',
 };

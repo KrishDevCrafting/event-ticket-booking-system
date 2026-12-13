@@ -6,7 +6,7 @@ const prisma = new PrismaClient();
 async function main(): Promise<void> {
   const { seeded } = await bootstrapDatabaseIfEmpty(prisma);
   if (seeded) {
-    console.log('Initial database bootstrap completed with demo accounts and 6 sample events.');
+    console.log('Initial database bootstrap completed with demo accounts and 12 sample events.');
   } else {
     console.log('Database already initialized; skipping initial seed.');
   }

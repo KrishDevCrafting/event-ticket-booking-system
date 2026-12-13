@@ -5,7 +5,7 @@ const prisma = new PrismaClient();
 
 async function main(): Promise<void> {
   await seedDatabase(prisma);
-  console.log('Seed completed: admin@eventbook.com, krish@eventbook.com, and 6 sample events.');
+  console.log('Seed completed: admin@eventbook.com, krish@eventbook.com, and 12 sample events.');
 }
 
 main()

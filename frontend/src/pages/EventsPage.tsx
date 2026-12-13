@@ -109,6 +109,11 @@ export function EventsPage() {
     return Array.from(new Set([...DEFAULT_CATEGORIES, ...discovered]));
   }, [events]);
 
+  const venues = useMemo(
+    () => Array.from(new Set(events.map((ev) => ev.venue))).sort((a, b) => a.localeCompare(b)),
+    [events],
+  );
+
   const featuredEvent = useMemo(
     () =>
       events.find((ev) => !isPastEvent(ev.eventDate) && ev.availableSeats > 0) ??
@@ -207,6 +212,7 @@ export function EventsPage() {
 
       <EventFiltersForm
         categories={categories}
+        venues={venues}
         activeCategory={activeCategory}
         externalSearchName={heroQuery}
         onSelectCategory={handleCategoryChip}
