@@ -163,5 +163,11 @@ describe('StagePass Dual-Theme UI and Interactive Controls', () => {
     expect(card.className).toContain('animate-stage-enter');
     expect(card.className).toContain('group');
     expect(screen.getByTestId('featured-pulse-dot')).toBeInTheDocument();
+
+    const venueInput = screen.getByLabelText(/^venue$/i);
+    const datalistId = venueInput.getAttribute('list');
+    expect(datalistId).toBeTruthy();
+    const datalist = document.getElementById(String(datalistId));
+    expect(datalist?.querySelectorAll('option').length).toBeGreaterThanOrEqual(2);
   });
 });
