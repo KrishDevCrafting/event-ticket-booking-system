@@ -80,13 +80,13 @@ A full-stack, concurrency-safe **Event Ticket Booking System** built using **str
 | `POST` | `/api/auth/register` | Public | Register `USER` or `ADMIN` and issue JWT |
 | `POST` | `/api/auth/login` | Public | Authenticate credentials and issue JWT |
 | `GET` | `/api/auth/me` | Authenticated | Fetch current authenticated user profile |
-| `GET` | `/api/events` | Public | List all events sorted chronologically |
+| `GET` | `/api/events` | Public | List events sorted chronologically (supports `?upcoming=true`) |
 | `GET` | `/api/events/search` | Public | Filter by `name`, `venue`, `category`, `startDate`, `endDate`, `minPrice`, `maxPrice` |
 | `GET` | `/api/events/:id` | Public | Fetch single event details |
 | `POST` | `/api/events` | `ADMIN` | Create event with unique `eventCode` |
 | `PUT` | `/api/events/:id` | `ADMIN` | Update event details & seat capacity |
 | `DELETE` | `/api/events/:id` | `ADMIN` | Delete event |
-| `POST` | `/api/events/:id/book` | Authenticated | Book seats atomically (`{ seats }`) with price snapshot |
+| `POST` | `/api/events/:id/book` | Authenticated | Book tickets atomically (`{ tickets }`, also accepts `{ seats }`) with price snapshot |
 | `POST` | `/api/events/:id/add-seats` | `ADMIN` | Add seats (`{ seats }`) to `totalSeats` & `availableSeats` |
 | `GET` | `/api/bookings/me` | Authenticated | List current user's bookings with event info |
 | `POST` | `/api/bookings/:id/cancel` | Booking Owner | Cancel before event starts & return seats |
@@ -138,20 +138,50 @@ Frontend runs at `http://localhost:5173` and proxies `/api/*` requests to `http:
 
 ---
 
+## Architecture & Concurrency Design
+
+StagePass runs as a unified **Vercel Services** deployment (`vercel.json`): the React SPA (`frontend/`) handles `/` and client routes while Express (`backend/src/app.ts`) handles `/api/*` backed by **Prisma Postgres** (`DATABASE_URL_POOLED` at runtime via PgBouncer; direct `DATABASE_URL` for Prisma migrations).
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor UserA as Concurrent User A
+    actor UserB as Concurrent User B
+    participant API as Express API (/api/events/:id/book)
+    participant DB as PostgreSQL ($transaction)
+
+    par Concurrent Requests for Last 3 Seats
+        UserA->>API: POST { tickets: 2 }
+        UserB->>API: POST { tickets: 2 }
+    end
+
+    API->>DB: BEGIN TRANSACTION + Verify eventDate > NOW()
+    API->>DB: UPDATE events SET availableSeats = availableSeats - 2<br/>WHERE id = :id AND availableSeats >= 2
+    DB-->>API: User A updates 1 row (availableSeats: 3 -> 1)
+    DB-->>API: User B updates 0 rows (guard rejects)
+    API->>DB: User A: INSERT Booking (ticketPrice snapshot, CONFIRMED) & COMMIT
+    API-->>UserA: 201 Created (Booking Receipt)
+    API-->>UserB: 409 Conflict ("Only 1 seat(s) remaining")
+```
+
+---
+
 ## Automated Test & Coverage Report
 
+GitHub Actions CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)) continuously runs PostgreSQL migrations, the full backend integration suite, and the frontend suite on every push to `main`.
+
 ### Backend Integration Suite (`cd backend && npm run test:coverage`)
-- **9 / 9 test suites passed · 62 / 62 tests passed** (executed against PostgreSQL `event_booking_test`):
+- **9 / 9 test suites passed · 64 / 64 tests passed** (executed against PostgreSQL `event_booking_test`):
   - `tests/auth.register.test.ts` (7 tests)
   - `tests/auth.login.test.ts` (8 tests)
-  - `tests/events.crud.test.ts` (13 tests)
+  - `tests/events.crud.test.ts` (14 tests — includes `?upcoming=true` & booked-seat capacity invariants)
   - `tests/events.search.test.ts` (11 tests)
-  - `tests/bookings.book-and-seats.test.ts` (10 tests — includes concurrent `Promise.all` oversell protection & price snapshot invariance)
+  - `tests/bookings.book-and-seats.test.ts` (11 tests — includes `{ tickets }` / `{ seats }` validation, concurrent `Promise.all` oversell protection & price snapshot invariance)
   - `tests/bookings.me-and-cancel.test.ts` (7 tests — includes concurrent double-cancel protection & pre-event cutoff)
   - `tests/health.test.ts` (2 tests)
   - `tests/runtime-config.test.ts` (3 tests — Vercel Express default export, CORS merging, Prisma pooled DB selection)
   - `tests/bootstrap.test.ts` (1 integration test — empty-DB idempotent seeding without overwriting later edits)
-- **Code Coverage:** **96.13% Statements** | **79.87% Branches** | **100% Functions** | **96.09% Lines** (`bookings` module at **98.59% Statements / 100% Functions**, `events` at **98.36% Statements / 100% Functions**).
+- **Code Coverage:** **96.26% Statements** | **81.54% Branches** | **100% Functions** | **96.23% Lines** (`bookings` module at **98.75% Statements / 100% Functions**, `events` at **98.42% Statements / 100% Functions**).
 
 ### Frontend Component & Flow Suite (`cd frontend && npm test`)
 - **4 / 4 test files passed · 13 / 13 tests passed**:
@@ -174,5 +204,5 @@ Frontend runs at `http://localhost:5173` and proxies `/api/*` requests to `http:
   - Selected TypeScript + exact package versions after catching Prisma 8 RC / TypeScript 7 peer-dependency mismatches.
   - Manually tested the running application in Chrome, raised UX questions (such as diagnosing viewport fit vs mouse scrolling on `/register`), and selected the custom **StagePass** emerald/coral dual-theme UI.
   - Verified fixes caught during TDD & browser testing (controlled numeric seat clearing in `BookingModal`, top-layer in-dialog errors in `AdminEventFormModal`, Tailwind v4 `@custom-variant dark` class configuration, and hiding the featured spotlight during active searches).
-- **Full Raw Prompts & Session Log:** See [docs/AI_PROMPTS_TRANSCRIPT.md](docs/AI_PROMPTS_TRANSCRIPT.md).
+- **Full Raw AI Chat Exports (`prompts/`):** See [prompts/](prompts/) for the unedited `.jsonl` session logs (with only credentials, personal info, and local paths redacted per policy), alongside the milestone index in [docs/AI_PROMPTS_TRANSCRIPT.md](docs/AI_PROMPTS_TRANSCRIPT.md).
 
