@@ -14,6 +14,12 @@ Per the Incubyte AI Usage Policy, this directory preserves the unmodified, nativ
 | `session-8-image-motorsport.jsonl` | StagePass F1 simulator visual generation subagent (`2c1501a5...`) | Dec 13, 2026 |
 | `session-9-image-vinyl.jsonl` | StagePass vinyl acoustic lounge visual generation subagent (`c6dcab56...`) | Dec 13, 2026 |
 | `session-10-image-workshop.jsonl` | StagePass workshop visual generation subagent (`a94c3792...`) | Dec 13, 2026 |
+| `session-11-image-theatre.jsonl` | StagePass theatre stage visual generation subagent (`51d9b245...`) | Dec 13, 2026 |
+| `session-12-image-stadium.jsonl` | StagePass floodlit athletics stadium visual generation subagent (`84243f11...`) | Dec 13, 2026 |
+| `session-13-image-fusion.jsonl` | StagePass indie fusion concert visual generation subagent (`3f4c6d68...`) | Dec 13, 2026 |
+| `session-14-image-jaipur.jsonl` | StagePass Jaipur heritage courtyard visual generation subagent (`6c0b80c9...`) | Dec 13, 2026 |
+| `session-15-image-hyderabad.jsonl` | StagePass Hyderabad convention atrium visual generation subagent (`f630d368...`) | Dec 13, 2026 |
+| `session-16-image-kolkata.jsonl` | StagePass Kolkata dev summit visual generation subagent (`58419752...`) | Dec 13, 2026 |
 
 **Permitted Redactions Only (per policy):**
 - Secrets / encrypted tokens / connection strings (`[REDACTED_JWT_SECRET]`, `[REDACTED_TOKEN]`, `postgresql://[REDACTED_DB_URL]`)
