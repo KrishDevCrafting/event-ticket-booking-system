@@ -1,4 +1,6 @@
 import { Calendar, MapPin } from 'lucide-react';
+import { useRef } from 'react';
+import { useScrollReveal } from '../hooks/useScrollReveal';
 import type { EventItem } from '../types/api';
 import { formatCurrency, formatEventDate, isPastEvent } from '../utils/format';
 import { CategoryArtwork } from './CategoryArtwork';
@@ -11,6 +13,8 @@ interface EventCardProps {
 }
 
 export function EventCard({ event, index = 0, isAuthenticated, onBookClick }: EventCardProps) {
+  const cardRef = useRef<HTMLElement>(null);
+  useScrollReveal(cardRef);
   const past = isPastEvent(event.eventDate);
   const soldOut = event.availableSeats <= 0;
   const lowSeats = !past && !soldOut && event.availableSeats <= 10;
@@ -27,9 +31,10 @@ export function EventCard({ event, index = 0, isAuthenticated, onBookClick }: Ev
 
   return (
     <article
+      ref={cardRef}
       aria-labelledby={titleId}
       style={{ animationDelay: `${Math.min(index * 45, 225)}ms` }}
-      className="group animate-stage-enter flex h-full flex-col overflow-hidden rounded-md border border-light-outline-variant bg-light-surface-container-lowest transition-[transform,border-color,box-shadow,background-color] duration-200 ease-out hover:border-light-primary/60 hover:shadow-md motion-safe:hover:-translate-y-1 dark:border-dark-outline-variant dark:bg-dark-surface-container-low dark:hover:border-dark-primary/60"
+      className="group animate-stage-enter scroll-reveal-card flex h-full flex-col overflow-hidden rounded-md border border-light-outline-variant bg-light-surface-container-lowest transition-[transform,border-color,box-shadow,background-color] duration-200 ease-out hover:border-light-primary/60 hover:shadow-md motion-safe:hover:-translate-y-1 dark:border-dark-outline-variant dark:bg-dark-surface-container-low dark:hover:border-dark-primary/60"
     >
       <CategoryArtwork category={event.category} eventCode={event.eventCode} muted={past} />
 

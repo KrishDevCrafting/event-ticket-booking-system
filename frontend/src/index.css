@@ -67,6 +67,36 @@
   }
 }
 
+@keyframes scroll-card-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes scroll-progress-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+html {
+  scroll-padding-top: 76px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 @layer base {
   :where(a:any-link, button, input, select, textarea):focus-visible {
     outline: 3px solid #005F49;
@@ -149,6 +179,41 @@
 .animate-stage-enter {
   @media (prefers-reduced-motion: no-preference) {
     animation: stage-enter 0.35s cubic-bezier(0.2, 0, 0, 1) both;
+  }
+}
+
+.scroll-progress-bar {
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .scroll-progress-bar {
+      animation: scroll-progress-grow auto linear;
+      animation-timeline: scroll(root block);
+    }
+  }
+
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .scroll-reveal-card {
+      animation: scroll-card-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+
+  .scroll-reveal-card[data-scroll-reveal="pending"] {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+
+  .scroll-reveal-card[data-scroll-reveal="visible"] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    transition:
+      opacity 0.45s cubic-bezier(0.2, 0, 0, 1),
+      transform 0.45s cubic-bezier(0.2, 0, 0, 1);
   }
 }
 

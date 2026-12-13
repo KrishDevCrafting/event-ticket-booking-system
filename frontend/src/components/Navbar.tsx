@@ -1,12 +1,16 @@
 import { CalendarDays, LogOut, Moon, ShieldCheck, Sun, Ticket, User } from 'lucide-react';
+import { useRef } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
+import { useScrollProgress } from '../hooks/useScrollReveal';
 
 export function Navbar() {
   const { user, logout } = useAuth();
   const { theme, toggleTheme } = useTheme();
   const navigate = useNavigate();
+  const progressBarRef = useRef<HTMLDivElement>(null);
+  const isScrolled = useScrollProgress(progressBarRef);
 
   function handleLogout() {
     logout();
@@ -23,7 +27,14 @@ export function Navbar() {
     }`;
 
   return (
-    <header className="sticky top-0 z-30 border-b border-light-outline-variant bg-light-surface-container-lowest/95 backdrop-blur dark:border-dark-outline-variant dark:bg-dark-surface-container-low/95">
+    <header
+      data-scrolled={isScrolled ? 'true' : 'false'}
+      className={`sticky top-0 z-30 border-b bg-light-surface-container-lowest/95 backdrop-blur transition-[box-shadow,border-color,background-color] duration-200 dark:bg-dark-surface-container-low/95 ${
+        isScrolled
+          ? 'border-light-primary/25 shadow-md dark:border-dark-primary/25'
+          : 'border-light-outline-variant dark:border-dark-outline-variant'
+      }`}
+    >
       <a
         href="#main-content"
         className="visually-hidden fixed top-2 left-2 z-50 rounded bg-light-primary px-4 py-2 text-sm font-semibold text-light-on-primary shadow-lg dark:bg-dark-primary dark:text-dark-on-primary"
@@ -118,6 +129,13 @@ export function Navbar() {
           )}
         </div>
       </div>
+
+      <div
+        ref={progressBarRef}
+        data-testid="scroll-progress-bar"
+        aria-hidden="true"
+        className="scroll-progress-bar h-[3px] w-full bg-gradient-to-r from-light-primary via-brand-emerald to-brand-coral dark:from-dark-primary dark:via-brand-emerald dark:to-dark-secondary"
+      />
     </header>
   );
 }
