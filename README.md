@@ -2,6 +2,9 @@
 
 A full-stack, concurrency-safe **Event Ticket Booking System** built using **strict Red → Green → Refactor Test-Driven Development (TDD)** with Node.js, Express, TypeScript, PostgreSQL, Prisma, React, Vite, and Tailwind CSS v4.
 
+- **Live Production App (Vercel Services Beta + Prisma Postgres):** https://event-ticket-booking-system-umber.vercel.app
+- **Demo Accounts:** `krish@eventbook.com` / `User@123` (`USER`) · `admin@eventbook.com` / `Admin@123` (`ADMIN`) (also available via 1-click fill buttons on `/login`)
+
 ---
 
 ## Key Features & Business Rules
@@ -138,7 +141,7 @@ Frontend runs at `http://localhost:5173` and proxies `/api/*` requests to `http:
 ## Automated Test & Coverage Report
 
 ### Backend Integration Suite (`cd backend && npm run test:coverage`)
-- **7 / 7 test suites passed · 58 / 58 tests passed** (executed against PostgreSQL `event_booking_test`):
+- **9 / 9 test suites passed · 62 / 62 tests passed** (executed against PostgreSQL `event_booking_test`):
   - `tests/auth.register.test.ts` (7 tests)
   - `tests/auth.login.test.ts` (8 tests)
   - `tests/events.crud.test.ts` (13 tests)
@@ -146,7 +149,9 @@ Frontend runs at `http://localhost:5173` and proxies `/api/*` requests to `http:
   - `tests/bookings.book-and-seats.test.ts` (10 tests — includes concurrent `Promise.all` oversell protection & price snapshot invariance)
   - `tests/bookings.me-and-cancel.test.ts` (7 tests — includes concurrent double-cancel protection & pre-event cutoff)
   - `tests/health.test.ts` (2 tests)
-- **Code Coverage:** **95.79% Statements** | **80.29% Branches** | **100% Functions** | **95.75% Lines** (`bookings` module at **98.59% Statements / 100% Functions**).
+  - `tests/runtime-config.test.ts` (3 tests — Vercel Express default export, CORS merging, Prisma pooled DB selection)
+  - `tests/bootstrap.test.ts` (1 integration test — empty-DB idempotent seeding without overwriting later edits)
+- **Code Coverage:** **96.13% Statements** | **79.87% Branches** | **100% Functions** | **96.09% Lines** (`bookings` module at **98.59% Statements / 100% Functions**, `events` at **98.36% Statements / 100% Functions**).
 
 ### Frontend Component & Flow Suite (`cd frontend && npm test`)
 - **4 / 4 test files passed · 13 / 13 tests passed**:
@@ -162,10 +167,11 @@ Frontend runs at `http://localhost:5173` and proxies `/api/*` requests to `http:
 - **Tools Used:** **Antigravity (Gemini)** as an interactive pair-programming partner across backend architecture, TDD test generation, frontend implementation, and browser verification, along with **Stitch** to design the dual-theme **StagePass** visual system (`stitch_modern_dual_theme_ui.zip`) and **Modern Web Guidance** for native `<dialog>`, form accessibility, and autofill best practices.
 - **How AI Helped:**
   - Enforced strict **Red → Green → Refactor** commit sequencing from commit #1 (`test:` failing against PostgreSQL → `feat:` minimal pass → `refactor:` clean helper/component extraction), adding `Co-authored-by: Antigravity <antigravity@users.noreply.github.com>` after two blank lines (`--cleanup=verbatim`) on every AI-assisted commit.
-  - Generated integration tests for edge cases including concurrent booking races, concurrent double-cancellations, `ticketPrice` snapshots, and booked-seat preservation on event updates.
+  - Generated integration tests for edge cases including concurrent booking races, concurrent double-cancellations, `ticketPrice` snapshots, booked-seat preservation on event updates, and idempotent serverless DB bootstrapping.
   - Accelerated the full **StagePass** React + Tailwind CSS v4 dual-theme migration while preserving all existing accessibility semantics and test coverage.
 - **Human Review, Debugging & Interventions:**
-  - Configured local PostgreSQL roles/databases (`event_booking_dev` and `event_booking_test`) and selected TypeScript + exact package versions after catching Prisma 8 RC / TypeScript 7 peer-dependency mismatches.
+  - Configured local PostgreSQL roles/databases (`event_booking_dev` and `event_booking_test`), provisioned **Prisma Postgres** via Vercel Marketplace, linked the GitHub integration, and authorized Vercel CLI deployments.
+  - Selected TypeScript + exact package versions after catching Prisma 8 RC / TypeScript 7 peer-dependency mismatches.
   - Manually tested the running application in Chrome, raised UX questions (such as diagnosing viewport fit vs mouse scrolling on `/register`), and selected the custom **StagePass** emerald/coral dual-theme UI.
   - Verified fixes caught during TDD & browser testing (controlled numeric seat clearing in `BookingModal`, top-layer in-dialog errors in `AdminEventFormModal`, Tailwind v4 `@custom-variant dark` class configuration, and hiding the featured spotlight during active searches).
 - **Full Raw Prompts & Session Log:** See [docs/AI_PROMPTS_TRANSCRIPT.md](docs/AI_PROMPTS_TRANSCRIPT.md).

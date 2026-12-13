@@ -4,7 +4,8 @@
 - **Candidate:** Krish Kumar (`KrishDevCrafting`)
 - **AI Coding Partner:** Antigravity (Gemini)
 - **Repository:** https://github.com/KrishDevCrafting/event-ticket-booking-system
-- **Session Dates:** Dec 10 – Dec 12, 2026 (IST)
+- **Session Dates:** Dec 10 – Dec 13, 2026 (IST)
+- **Live URL:** https://event-ticket-booking-system-umber.vercel.app
 - **Conversation ID:** `c6fe8c6f-4756-499f-9f08-9f055bfd48d5`
 
 ---
@@ -136,3 +137,25 @@
 - Followed TDD (`ec3f2d5` Red → `2545a96` Green) to add `ThemeContext` dark-mode persistence, Tailwind v4 `@custom-variant dark` + `@theme` tokens, `CategoryArtwork` SVG stage covers, editorial split hero with featured event spotlight, category quick-filter chips, `+/-` seat stepper in `BookingModal`, and dual-theme consistency across Login, Register, My Bookings, and Admin Console.
 - Re-verified all `12/12` Vitest tests, `vite build`, and live Chrome E2E flows across Light and Dark modes, capturing final screenshots in `docs/screenshots/`.
 - Generated `README.md`, `docs/AI_PROMPTS_TRANSCRIPT.md`, audited every commit's `Co-authored-by:` trailer, and pushed final deliverables to GitHub.
+
+---
+
+### Phase 5 — Animations, Cloud PostgreSQL & Live Vercel Production Deployment (Dec 12 – Dec 13, 2026)
+
+#### Prompt 19 (`Dec 12, 2026`)
+> we will submit tomorrow just add few animation and live on the vercel.
+
+#### Prompt 20 (`2026-12-13T18:55:43+05:30`)
+> process.env.DATABASE_URL;
+> process.env.DATABASE_URL_POOLED;
+> process.env.POSTGRES_URL;
+> process.env.PRISMA_DATABASE_URL; this what I get
+
+#### Prompt 21 (`2026-12-13T19:01:34+05:30`)
+> Okay Everything is done.
+
+**Key Actions & Decisions:**
+- Added StagePass motion transitions (`animate-stage-enter` staggered cards, `<dialog>` `@starting-style` + `allow-discrete` top-layer transitions, and reduced-motion accessibility compliance) backed by frontend TDD tests (`ec3f2d5` / animation tests, `13/13` frontend Vitest passing).
+- Configured a unified **Vercel Services (Beta)** deployment (`vercel.json` routing `/` to the Vite React SPA and `/api/*` to Express `src/app.ts`) alongside **Prisma Postgres** (`DATABASE_URL_POOLED` for serverless queries, direct `DATABASE_URL` for `prisma migrate deploy`, and `rhel-openssl-3.0.x` binary targets) via TDD commits (`992cd8f`, `57c50f6`, `aa71953`, `33aa4c9`).
+- Caught and resolved an unbuilt static SPA issue on initial deploy (`36dfdf8`: added `vite` explicitly to `frontend/devDependencies` and set `framework: "vite"`, `buildCommand`, and `outputDirectory` on `services.frontend`).
+- Verified live production endpoints (`/`, `/login`, `/admin`, `/assets/*`, `/api/health`, `/api/events`, Auth login, transactional booking + snapshot + cancellation seat restoration) on `https://event-ticket-booking-system-umber.vercel.app`, and ran final test + coverage suites (`9/9` backend suites / `62/62` tests at `96.13%` statements, `4/4` frontend test files / `13/13` tests).
