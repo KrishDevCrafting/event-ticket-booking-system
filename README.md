@@ -184,11 +184,12 @@ GitHub Actions CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)) continu
 - **Code Coverage:** **96.26% Statements** | **81.54% Branches** | **100% Functions** | **96.23% Lines** (`bookings` module at **98.75% Statements / 100% Functions**, `events` at **98.42% Statements / 100% Functions**).
 
 ### Frontend Component & Flow Suite (`cd frontend && npm test`)
-- **4 / 4 test files passed · 13 / 13 tests passed**:
+- **5 / 5 test files passed · 16 / 16 tests passed**:
   - `src/tests/auth.test.tsx` (4 tests)
   - `src/tests/events-and-booking.test.tsx` (3 tests)
   - `src/tests/bookings-and-admin.test.tsx` (2 tests)
   - `src/tests/theme-and-stagepass.test.tsx` (4 tests)
+  - `src/tests/scroll-animations.test.tsx` (3 tests — `IntersectionObserver` scroll reveals, reduced-motion safety, scroll progress fallback)
 
 ---
 
