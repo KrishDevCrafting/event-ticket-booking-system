@@ -119,8 +119,11 @@ export async function searchEvents(query: SearchEventsQuery): Promise<EventDto[]
   return events.map(toEventDto);
 }
 
-/** Lists all events ordered chronologically by eventDate. */
-export async function listEvents(): Promise<EventDto[]> {
+/** Lists events ordered chronologically, optionally restricted to upcoming dates. */
+export async function listEvents(options: { upcoming?: boolean } = {}): Promise<EventDto[]> {
+  if (options.upcoming) {
+    return searchEvents({ startDate: new Date() });
+  }
   return searchEvents({});
 }
 

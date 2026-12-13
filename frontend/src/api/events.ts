@@ -22,11 +22,11 @@ export function searchEvents(filters: EventSearchFilters): Promise<{ events: Eve
   return apiRequest<{ events: EventItem[] }>(query ? `/events/search?${query}` : '/events/search');
 }
 
-export function bookEventSeats(eventId: string, seats: number): Promise<{ booking: BookingItem }> {
+export function bookEventSeats(eventId: string, tickets: number): Promise<{ booking: BookingItem }> {
   return apiRequest<{ booking: BookingItem }>(`/events/${eventId}/book`, {
     method: 'POST',
     auth: true,
-    body: { seats },
+    body: { tickets },
   });
 }
 

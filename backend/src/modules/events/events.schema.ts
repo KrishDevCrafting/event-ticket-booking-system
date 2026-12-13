@@ -95,3 +95,12 @@ export const searchEventsSchema = z
   });
 
 export type SearchEventsQuery = z.infer<typeof searchEventsSchema>;
+
+export const listEventsQuerySchema = z.object({
+  upcoming: z
+    .enum(['true', 'false'])
+    .optional()
+    .transform((val) => val === 'true'),
+});
+
+export type ListEventsQuery = z.infer<typeof listEventsQuerySchema>;
