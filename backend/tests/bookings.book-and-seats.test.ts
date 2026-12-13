@@ -154,6 +154,39 @@ describe('POST /api/events/:id/book and POST /api/events/:id/add-seats', () => {
       const afterRes = await request(app).get(`/api/events/${event.id}`);
       expect(afterRes.body.event.availableSeats).toBe(1);
     });
+
+    it('accepts { tickets } payload matching the kata API spec and rejects mismatched/invalid values', async () => {
+      const admin = await createAuthUser({ role: 'ADMIN' });
+      const user = await createAuthUser({ role: 'USER' });
+      const event = await createTestEvent(admin.token, { totalSeats: 10, ticketPrice: 250 });
+
+      const ticketsRes = await request(app)
+        .post(`/api/events/${event.id}/book`)
+        .set('Authorization', `Bearer ${user.token}`)
+        .send({ tickets: 2 });
+
+      expect(ticketsRes.status).toBe(201);
+      expect(ticketsRes.body.booking.seatsBooked).toBe(2);
+      expect(ticketsRes.body.booking.totalAmount).toBe(500);
+
+      const zeroTicketsRes = await request(app)
+        .post(`/api/events/${event.id}/book`)
+        .set('Authorization', `Bearer ${user.token}`)
+        .send({ tickets: 0 });
+      expect(zeroTicketsRes.status).toBe(400);
+
+      const mismatchRes = await request(app)
+        .post(`/api/events/${event.id}/book`)
+        .set('Authorization', `Bearer ${user.token}`)
+        .send({ tickets: 2, seats: 3 });
+      expect(mismatchRes.status).toBe(400);
+
+      const emptyRes = await request(app)
+        .post(`/api/events/${event.id}/book`)
+        .set('Authorization', `Bearer ${user.token}`)
+        .send({});
+      expect(emptyRes.status).toBe(400);
+    });
   });
 
   describe('POST /api/events/:id/add-seats', () => {

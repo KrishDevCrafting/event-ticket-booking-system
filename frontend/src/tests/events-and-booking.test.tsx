@@ -172,6 +172,7 @@ describe('Events Dashboard, Search Filters, and Booking Flow', () => {
           return jsonResponse({ events: [sampleEvents[0]] });
         }
         if (url.endsWith('/api/events/evt-1/book') && init?.method === 'POST') {
+          expect(JSON.parse(String(init.body))).toEqual({ tickets: 2 });
           return jsonResponse(
             {
               booking: {

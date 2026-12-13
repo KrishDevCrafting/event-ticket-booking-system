@@ -117,6 +117,27 @@ describe('Events CRUD endpoints', () => {
       expect(res.body.events[1].eventCode).toBe('EVT-LATER');
     });
 
+    it('supports ?upcoming=true to return only future events', async () => {
+      const admin = await createAuthUser({ role: 'ADMIN' });
+      const pastIso = new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString();
+
+      await request(app)
+        .post('/api/events')
+        .set('Authorization', `Bearer ${admin.token}`)
+        .send({ ...sampleEvent(), eventCode: 'EVT-PAST', eventDate: pastIso });
+
+      await request(app)
+        .post('/api/events')
+        .set('Authorization', `Bearer ${admin.token}`)
+        .send({ ...sampleEvent(), eventCode: 'EVT-FUTURE', eventDate: futureDate(5) });
+
+      const upcomingRes = await request(app).get('/api/events?upcoming=true');
+      expect(upcomingRes.status).toBe(200);
+      expect(upcomingRes.body.events.map((e: { eventCode: string }) => e.eventCode)).toEqual([
+        'EVT-FUTURE',
+      ]);
+    });
+
     it('fetches a single event by id and returns 404 for unknown id', async () => {
       const admin = await createAuthUser({ role: 'ADMIN' });
       const created = await request(app)
